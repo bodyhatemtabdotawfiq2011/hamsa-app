@@ -6,6 +6,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,7 +19,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -27,24 +30,25 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Initialize Capacitor Android app
+      - name: Build Android project with Capacitor
         run: |
           mkdir -p www
           cp index.html www/index.html
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init Hamsa com.hamsa.chat --web-dir=www
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "Hamsa" "com.hamsa.chat" --web-dir="www"
           npx cap add android
           npx cap copy android
 
-      - name: Build debug APK
+      - name: Compile APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../Hamsa.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Hamsa-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: Hamsa.apk
