@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hamsa — همسة</title>
+  <style>
+    :root {
+      --bg: #0b141a;
+      --surface: #111b21;
+      --surface-2: #202c33;
+      --text: #e9edef;
+      --muted: #8696a0;
+      --accent: #00a884;
+      --accent-soft: rgba(0, 168, 132, 0.16);
+      --outgoing: #005c4b;
+      --incoming: #202c33;
+      --border: #2a3942;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --seen: #53bdeb;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg: #efeae2;
+      --surface: #ffffff;
+      --surface-2: #f0f2f5;
+      --text: #111b21;
+      --muted: #667781;
+      --accent: #008069;
+      --accent-soft: rgba(0, 128, 105, 0.12);
+      --outgoing: #d9fdd3;
+      --incoming: #ffffff;
+      --border: #e2e8ec;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --seen: #0284c7;
+      --shadow: 0 8px 24px rgba(17, 27, 33, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100dvh;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+      height: 100dvh;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .topbar {
+      background: var(--surface-2);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      z-index: 5;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #047857);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 17px;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .net-bar {
+      padding: 6px 14px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--accent-soft);
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .net-bar.offline {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--warning);
+    }
+
+    .screen {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    p.hint {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .avatar-opt {
+      aspect-ratio: 1;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      cursor: pointer;
+      background: var(--bg);
+    }
+
+    .avatar-opt.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .error-text {
+      color: var(--danger);
+      font-size: 12px;
+      margin-top: 6px;
+      min-height: 16px;
+    }
+
+    .me-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .me-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      flex-shrink: 0;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tabs-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 9px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .chat-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .chat-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chat-name {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .chat-num {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .chat-preview {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 3px;
+    }
+
+    .chat-room {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      position: relative;
+      font-size: 14px;
+      line-height: 1.45;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .msg.out {
+      align-self: flex-start;
+      background: var(--outgoing);
+      border-top-right-radius: 4px;
+    }
+
+    .msg.in {
+      align-self: flex-end;
+      background: var(--incoming);
+      border: 1px solid var(--border);
+      border-top-left-radius: 4px;
+    }
+
+    .sender-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .reply-box {
+      background: rgba(0, 0, 0, 0.18);
+      border-right: 3px solid var(--accent);
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 6px;
+      opacity: 0.92;
+    }
+
+    .msg-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .tick-sent {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .tick-delivered {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .tick-seen {
+      color: var(--seen);
+      font-weight: 800;
+    }
+
+    .reactions-row {
+      display: flex;
+      gap: 4px;
+      margin-top: 5px;
+      flex-wrap: wrap;
+    }
+
+    .react-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 12px;
+    }
+
+    .msg-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .msg-actions button {
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      padding: 0;
+      font-size: 11px;
+      text-decoration: underline;
+    }
+
+    .reply-composer-bar {
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .composer {
+      background: var(--surface);
+      padding: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .composer input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 999px;
+    }
+
+    .send-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 17px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .lock-screen {
+      position: absolute;
+      inset: 0;
+      background: var(--surface);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .member-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon">هـ</div>
+        <div>
+          <div class="brand-title">Hamsa</div>
+          <div class="brand-sub" id="topbarStatus">Firebase متصل • ✓ / ✓✓ / ✓✓✓</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="icon-btn" id="lockBtn" title="قفل التطبيق">🔒</button>
+        <button class="icon-btn" id="themeBtn" title="تبديل الوضع">🌓</button>
+      </div>
+    </div>
+
+    <div class="net-bar" id="netBar">
+      <span id="netText">🟢 متصل بالشبكة</span>
+      <button class="icon-btn" style="padding:3px 8px; font-size:11px;" id="toggleNetSim">محاكاة أوف لاين</button>
+    </div>
+
+    <!-- Setup Screen -->
+    <div class="screen" id="setupScreen">
+      <div class="card">
+        <h2>اعمل رقمك الخاص في Hamsa</h2>
+        <p class="hint">اختار رقم من <b>4 إلى 11 رقم</b> (أرقام فقط) عشان أصحابك يبحثوا بيه ويكلموك أو يضيفوك في جروبات.</p>
+
+        <div class="field">
+          <label>رقمك الخاص (من 4 إلى 11 رقم)</label>
+          <input type="tel" id="regNumber" maxlength="11" placeholder="مثال: 2048 أو 102938475" />
+        </div>
+
+        <div class="field">
+          <label>اسمك</label>
+          <input type="text" id="regName" maxlength="30" placeholder="اكتب اسمك أو لقبك" />
+        </div>
+
+        <div class="field">
+          <label>نبذة / حالة قصيرة (اختياري)</label>
+          <input type="text" id="regBio" maxlength="60" placeholder="مثال: شغال داتا أو واي فاي" />
+        </div>
+
+        <div class="field">
+          <label>رمز قفل التطبيق (PIN من 4 أرقام - اختياري)</label>
+          <input type="password" id="regPin" maxlength="4" inputmode="numeric" placeholder="مثال: 1234" />
+        </div>
+
+        <div class="field">
+          <label>اختار صورة بروفايل (أفاتار)</label>
+          <div class="avatar-grid" id="avatarGrid"></div>
+        </div>
+
+        <button class="btn-primary" id="saveProfileBtn">ابدأ استخدام Hamsa</button>
+        <div class="error-text" id="setupError"></div>
+      </div>
+    </div>
+
+    <!-- Home Screen -->
+    <div class="screen hidden" id="homeScreen">
+      <div class="me-strip">
+        <div class="me-info">
+          <div class="avatar-badge" id="myAvatarView">😎</div>
+          <div>
+            <div style="font-weight:700;" id="myNameView">الاسم</div>
+            <div style="font-size:12px; color:var(--muted);" id="myNumberView">رقم: ----</div>
+          </div>
+        </div>
+        <button class="icon-btn" id="editProfileBtn">تعديل</button>
+      </div>
+
+      <div class="tabs-row">
+        <button class="tab-btn active" id="tabDirectBtn">💬 محادثات فردية</button>
+        <button class="tab-btn" id="tabGroupsBtn">👥 الجروبات</button>
+      </div>
+
+      <!-- Direct Tab -->
+      <div id="directSection" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card" style="padding:12px;">
+          <label style="margin-bottom:8px;">ابحث عن شخص برقم من 4 إلى 11 خانة</label>
+          <div class="search-row">
+            <input type="tel" id="searchNumberInput" maxlength="11" placeholder="اكتب رقم الشخص..." />
+            <button class="btn-primary" style="width:auto; padding:0 16px;" id="searchBtn">بحث</button>
+          </div>
+          <div class="error-text" id="searchError"></div>
+        </div>
+        <div id="chatsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <!-- Groups Tab -->
+      <div id="groupsSection" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card" style="padding:12px;">
+          <label>اسم الجروب الجديد</label>
+          <div class="field">
+            <input type="text" id="newGroupName" maxlength="35" placeholder="مثال: شلة الدفعة" />
+          </div>
+
+          <label>إضافة عضو برقم (من 4 إلى 11 رقم)</label>
+          <div class="search-row">
+            <input type="tel" id="groupMemberInput" maxlength="11" placeholder="اكتب رقم العضو..." />
+            <button class="icon-btn" id="addMemberBtn">إضافة</button>
+          </div>
+          <div class="member-chips" id="draftMembersBox"></div>
+          <div class="error-text" id="groupError"></div>
+
+          <button class="btn-primary" style="margin-top:10px;" id="createGroupBtn">إنشاء الجروب</button>
+        </div>
+
+        <div id="groupsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </div>
+
+    <!-- Chat / Group Room -->
+    <div class="chat-room hidden" id="chatScreen">
+      <div class="topbar" style="background:var(--surface);">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button class="icon-btn" id="backToHomeBtn">→</button>
+          <div class="avatar-badge" id="peerAvatar" style="width:36px; height:36px; font-size:17px;">🙂</div>
+          <div>
+            <div style="font-weight:700; font-size:14px;" id="peerName">المستخدم</div>
+            <div style="font-size:11px; color:var(--muted);" id="peerNumber">رقم: ----</div>
+          </div>
+        </div>
+        <button class="icon-btn" id="clearChatBtn" title="مسح المحادثة محلياً">🗑️</button>
+      </div>
+
+      <div class="messages" id="messagesBox"></div>
+
+      <div class="reply-composer-bar hidden" id="replyBar">
+        <span>رد على: <b id="replyTargetText"></b></span>
+        <button class="icon-btn" style="padding:2px 7px;" id="cancelReplyBtn">✕</button>
+      </div>
+
+      <div class="composer">
+        <input type="text" id="msgInput" placeholder="اكتب رسالتك..." />
+        <button class="send-btn" id="sendMsgBtn">➤</button>
+      </div>
+    </div>
+
+    <!-- PIN Lock Screen -->
+    <div class="lock-screen hidden" id="lockScreen">
+      <div class="brand-icon" style="width:54px; height:54px; font-size:24px; margin-bottom:12px;">🔒</div>
+      <h2>Hamsa مقفول</h2>
+      <p class="hint">أدخل رمز الـ PIN المكون من 4 أرقام لفتح محادثاتك</p>
+      <input type="password" id="unlockPinInput" maxlength="4" inputmode="numeric" style="max-width:200px; text-align:center; letter-spacing:8px; font-size:20px;" placeholder="••••" />
+      <button class="btn-primary" style="max-width:200px; margin-top:12px;" id="unlockBtn">فتح</button>
+      <div class="error-text" id="lockError"></div>
+    </div>
+  </div>
+
+  <script>
+    const FIREBASE_DB_URL = "https://hamsa-app-583bc-default-rtdb.firebaseio.com";
+    const AVATARS = ["😎", "🦊", "🦁", "🐼", "🚀", "⚡", "🎯", "🌙", "🔥", "🎧", "🛡️", "💬"];
+    const STORAGE_KEY = "hamsa_state_v3";
+
+    function encodeText(plain) {
+      return btoa(unescape(encodeURIComponent(plain)));
+    }
+    function decodeText(encoded) {
+      try {
+        return decodeURIComponent(escape(atob(encoded)));
+      } catch {
+        return encoded;
+      }
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) return JSON.parse(saved);
+      return {
+        theme: "dark",
+        simulatedOffline: false,
+        me: null,
+        users: {},
+        chats: {},
+        groups: {}
+      };
+    }
+
+    let state = loadState();
+    let activeRoom = null; // { type: "direct" | "group", id: string }
+    let replyToMsg = null;
+    let selectedAvatar = AVATARS[0];
+    let draftMembers = [];
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function isOnlineNow() {
+      return navigator.onLine && !state.simulatedOffline;
+    }
+
+    function getDirectRoomId(numA, numB) {
+      return [String(numA), String(numB)].sort().join("_");
+    }
+
+    async function fbRequest(path, method = "GET", body = null) {
+      if (!FIREBASE_DB_URL || !isOnlineNow()) return null;
+      const cleanPath = path.replace(/^\/+/, "");
+      const url = `${FIREBASE_DB_URL}/${cleanPath}.json`;
+      const opts = { method };
+      if (body !== null) {
+        opts.headers = { "Content-Type": "application/json" };
+        opts.body = JSON.stringify(body);
+      }
+      const res = await fetch(url, opts);
+      if (!res.ok) throw new Error("Firebase request failed");
+      return await res.json();
+    }
+
+    // 1 tick = sent to server; 2 ticks = delivered to recipient device; 3 ticks = seen in open chat
+    function computeTickHtml(msg) {
+      const seenCount = Object.keys(msg.seenBy || {}).length;
+      const deliveredCount = Object.keys(msg.deliveredBy || {}).length;
+
+      if (seenCount > 0) {
+        return `<span class="tick-seen" title="تمت القراءة">✓✓✓</span>`;
+      }
+      if (deliveredCount > 0) {
+        return `<span class="tick-delivered" title="تم التسليم">✓✓</span>`;
+      }
+      return `<span class="tick-sent" title="تم الإرسال">✓</span>`;
+    }
+
+    async function updatePresence() {
+      if (!state.me || !isOnlineNow()) return;
+      try {
+        await fbRequest(`users/${state.me.number}`, "PATCH", {
+          number: state.me.number,
+          name: state.me.name,
+          bio: state.me.bio,
+          avatar: state.me.avatar,
+          online: true,
+          lastSeen: Date.now()
+        });
+      } catch {}
+    }
+
+    async function syncFromFirebase() {
+      if (!state.me || !isOnlineNow()) return;
+      try {
+        await updatePresence();
+
+        const remoteUsers = await fbRequest("users");
+        if (remoteUsers && typeof remoteUsers === "object") {
+          state.users = { ...state.users, ...remoteUsers };
+        }
+
+        const remoteDirects = await fbRequest("directChats");
+        if (remoteDirects && typeof remoteDirects === "object") {
+          const myNum = state.me.number;
+
+          for (const roomId of Object.keys(remoteDirects)) {
+            const parts = roomId.split("_");
+            if (!parts.includes(myNum)) continue;
+            const peerNum = parts[0] === myNum ? parts[1] : parts[0];
+            const msgsObj = remoteDirects[roomId] || {};
+            const arr = Object.values(msgsObj).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+
+            for (const m of arr) {
+              if (m.sender !== myNum) {
+                const isViewingNow = activeRoom && activeRoom.type === "direct" && activeRoom.id === peerNum;
+                if (!m.deliveredBy || !m.deliveredBy[myNum]) {
+                  await fbRequest(`directChats/${roomId}/${m.id}/deliveredBy/${myNum}`, "PUT", Date.now());
+                  m.deliveredBy = { ...(m.deliveredBy || {}), [myNum]: Date.now() };
+                }
+                if (isViewingNow && (!m.seenBy || !m.seenBy[myNum])) {
+                  await fbRequest(`directChats/${roomId}/${m.id}/seenBy/${myNum}`, "PUT", Date.now());
+                  m.seenBy = { ...(m.seenBy || {}), [myNum]: Date.now() };
+                }
+              }
+            }
+            state.chats[peerNum] = arr;
+          }
+        }
+
+        const remoteGroups = await fbRequest("groups");
+        if (remoteGroups && typeof remoteGroups === "object") {
+          const myNum = state.me.number;
+
+          for (const gid of Object.keys(remoteGroups)) {
+            const g = remoteGroups[gid];
+            const members = Array.isArray(g.members) ? g.members : [];
+            if (!members.includes(myNum)) continue;
+
+            const msgsObj = g.messages || {};
+            const arr = Object.values(msgsObj).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+
+            for (const m of arr) {
+              if (m.sender !== myNum) {
+                const isViewingGroupNow = activeRoom && activeRoom.type === "group" && activeRoom.id === gid;
+                if (!m.deliveredBy || !m.deliveredBy[myNum]) {
+                  await fbRequest(`groups/${gid}/messages/${m.id}/deliveredBy/${myNum}`, "PUT", Date.now());
+                  m.deliveredBy = { ...(m.deliveredBy || {}), [myNum]: Date.now() };
+                }
+                if (isViewingGroupNow && (!m.seenBy || !m.seenBy[myNum])) {
+                  await fbRequest(`groups/${gid}/messages/${m.id}/seenBy/${myNum}`, "PUT", Date.now());
+                  m.seenBy = { ...(m.seenBy || {}), [myNum]: Date.now() };
+                }
+              }
+            }
+
+            state.groups[gid] = {
+              ...g,
+              id: gid,
+              members,
+              messages: arr
+            };
+          }
+        }
+
+        saveState();
+        if (state.me) {
+          renderChatsList();
+          renderGroupsList();
+          if (activeRoom) renderMessages();
+        }
+      } catch {}
+    }
+
+    async function flushPendingQueue() {
+      if (!isOnlineNow() || !state.me) return;
+      let sentAny = false;
+
+      for (const peerNum of Object.keys(state.chats)) {
+        const roomId = getDirectRoomId(state.me.number, peerNum);
+        for (const m of (state.chats[peerNum] || [])) {
+          if (m.pending) {
+            m.pending = false;
+            try {
+              await fbRequest(`directChats/${roomId}/${m.id}`, "PUT", m);
+              sentAny = true;
+            } catch {
+              m.pending = true;
+            }
+          }
+        }
+      }
+
+      for (const gid of Object.keys(state.groups)) {
+        const g = state.groups[gid];
+        for (const m of (g.messages || [])) {
+          if (m.pending) {
+            m.pending = false;
+            try {
+              await fbRequest(`groups/${gid}/messages/${m.id}`, "PUT", m);
+              sentAny = true;
+            } catch {
+              m.pending = true;
+            }
+          }
+        }
+      }
+
+      if (sentAny) {
+        saveState();
+        await syncFromFirebase();
+      }
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme || "dark");
+    }
+
+    function renderNetStatus() {
+      const bar = document.getElementById("netBar");
+      const text = document.getElementById("netText");
+      const btn = document.getElementById("toggleNetSim");
+      const connType = navigator.connection && navigator.connection.effectiveType
+        ? ` (${navigator.connection.effectiveType.toUpperCase()})`
+        : "";
+
+      if (isOnlineNow()) {
+        bar.classList.remove("offline");
+        text.textContent = `🟢 متصل${connType} — إرسال مباشر`;
+        btn.textContent = "محاكاة أوف لاين";
+        flushPendingQueue();
+        syncFromFirebase();
+      } else {
+        bar.classList.add("offline");
+        text.textContent = "🟠 أوف لاين — الرسائل تُحفظ وتُرسل تلقائياً عند الاتصال";
+        btn.textContent = "تشغيل النت";
+      }
+    }
+
+    function renderAvatarGrid() {
+      const grid = document.getElementById("avatarGrid");
+      grid.innerHTML = "";
+      AVATARS.forEach((av) => {
+        const div = document.createElement("div");
+        div.className = "avatar-opt" + (av === selectedAvatar ? " selected" : "");
+        div.textContent = av;
+        div.onclick = () => {
+          selectedAvatar = av;
+          renderAvatarGrid();
+        };
+        grid.appendChild(div);
+      });
+    }
+
+    function showScreen(screenId) {
+      ["setupScreen", "homeScreen", "chatScreen"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== screenId);
+      });
+    }
+
+    document.getElementById("saveProfileBtn").onclick = async () => {
+      const num = document.getElementById("regNumber").value.trim();
+      const name = document.getElementById("regName").value.trim();
+      const bio = document.getElementById("regBio").value.trim();
+      const pin = document.getElementById("regPin").value.trim();
+      const err = document.getElementById("setupError");
+
+      if (!/^\d{4,11}$/.test(num)) {
+        err.textContent = "الرقم لازم يكون أرقام فقط ومن 4 إلى 11 خانة.";
+        return;
+      }
+      if (!name) {
+        err.textContent = "من فضلك اكتب اسمك.";
+        return;
+      }
+      if (pin && !/^\d{4}$/.test(pin)) {
+        err.textContent = "رمز الـ PIN لازم يكون 4 أرقام بالظبط.";
+        return;
+      }
+
+      err.textContent = "";
+      state.me = {
+        number: num,
+        name,
+        bio: bio || "متاح على Hamsa",
+        avatar: selectedAvatar,
+        pin: pin || null
+      };
+      state.users[num] = {
+        number: num,
+        name,
+        bio: state.me.bio,
+        avatar: selectedAvatar
+      };
+
+      saveState();
+      await updatePresence();
+      await syncFromFirebase();
+      renderHome();
+      showScreen("homeScreen");
+    };
+
+    function renderHome() {
+      if (!state.me) return;
+      document.getElementById("myAvatarView").textContent = state.me.avatar;
+      document.getElementById("myNameView").textContent = state.me.name;
+      document.getElementById("myNumberView").textContent = "رقمك: " + state.me.number;
+      renderChatsList();
+      renderGroupsList();
+    }
+
+    document.getElementById("tabDirectBtn").onclick = () => {
+      document.getElementById("tabDirectBtn").classList.add("active");
+      document.getElementById("tabGroupsBtn").classList.remove("active");
+      document.getElementById("directSection").classList.remove("hidden");
+      document.getElementById("groupsSection").classList.add("hidden");
+    };
+
+    document.getElementById("tabGroupsBtn").onclick = () => {
+      document.getElementById("tabGroupsBtn").classList.add("active");
+      document.getElementById("tabDirectBtn").classList.remove("active");
+      document.getElementById("groupsSection").classList.remove("hidden");
+      document.getElementById("directSection").classList.add("hidden");
+      renderDraftMembers();
+    };
+
+    function renderChatsList() {
+      const list = document.getElementById("chatsList");
+      list.innerHTML = "";
+      const peers = Object.keys(state.users).filter((n) => !state.me || n !== state.me.number);
+
+      if (peers.length === 0) {
+        list.innerHTML = `<p class="hint">لا توجد محادثات بعد. ابحث برقم شخص لبدء الشات.</p>`;
+        return;
+      }
+
+      peers.forEach((num) => {
+        const u = state.users[num];
+        const msgs = state.chats[num] || [];
+        const last = msgs[msgs.length - 1];
+        const preview = last
+          ? (last.pending ? "⏳ " : "") + decodeText(last.encoded)
+          : (u.bio || "اضغط لبدء المحادثة");
+
+        const item = document.createElement("div");
+        item.className = "chat-item";
+        item.innerHTML = `
+          <div class="avatar-badge">${u.avatar || "🙂"}</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">${u.name || ("#" + u.number)}</span>
+              <span class="chat-num">#${u.number}</span>
+            </div>
+            <div class="chat-preview">${preview}</div>
+          </div>
+        `;
+        item.onclick = () => openDirectRoom(num);
+        list.appendChild(item);
+      });
+    }
+
+    document.getElementById("addMemberBtn").onclick = () => {
+      const mNum = document.getElementById("groupMemberInput").value.trim();
+      const err = document.getElementById("groupError");
+
+      if (!/^\d{4,11}$/.test(mNum)) {
+        err.textContent = "رقم العضو لازم يكون من 4 إلى 11 رقم.";
+        return;
+      }
+      if (state.me && mNum === state.me.number) {
+        err.textContent = "أنت مضاف تلقائياً في الجروب.";
+        return;
+      }
+      if (draftMembers.includes(mNum)) {
+        err.textContent = "الرقم ده مضاف بالفعل للقائمة.";
+        return;
+      }
+
+      err.textContent = "";
+      draftMembers.push(mNum);
+      document.getElementById("groupMemberInput").value = "";
+      renderDraftMembers();
+    };
+
+    function renderDraftMembers() {
+      const box = document.getElementById("draftMembersBox");
+      if (draftMembers.length === 0) {
+        box.innerHTML = `<span style="font-size:12px; color:var(--muted);">أضف أرقام الأعضاء (من 4 إلى 11 رقم)</span>`;
+        return;
+      }
+      box.innerHTML = draftMembers.map((n) => `<span class="chip">#${n}</span>`).join("");
+    }
+
+    document.getElementById("createGroupBtn").onclick = async () => {
+      const gName = document.getElementById("newGroupName").value.trim();
+      const err = document.getElementById("groupError");
+
+      if (!gName) {
+        err.textContent = "اكتب اسم للجروب الأول.";
+        return;
+      }
+      if (draftMembers.length === 0) {
+        err.textContent = "أضف عضو واحد على الأقل برقم من 4 إلى 11 خانة.";
+        return;
+      }
+
+      err.textContent = "";
+      const gid = "grp_" + Date.now();
+      const members = Array.from(new Set([...(state.me ? [state.me.number] : []), ...draftMembers]));
+
+      const groupObj = {
+        id: gid,
+        name: gName,
+        avatar: "👥",
+        members,
+        messages: {}
+      };
+
+      state.groups[gid] = { ...groupObj, messages: [] };
+      document.getElementById("newGroupName").value = "";
+      draftMembers = [];
+      renderDraftMembers();
+      saveState();
+
+      if (isOnlineNow()) {
+        try {
+          await fbRequest(`groups/${gid}`, "PUT", groupObj);
+        } catch {}
+      }
+
+      renderGroupsList();
+      openGroupRoom(gid);
+    };
+
+    function renderGroupsList() {
+      const list = document.getElementById("groupsList");
+      list.innerHTML = "";
+      const gids = Object.keys(state.groups).filter((gid) => {
+        const g = state.groups[gid];
+        return !state.me || !g.members || g.members.includes(state.me.number);
+      });
+
+      if (gids.length === 0) {
+        list.innerHTML = `<p class="hint">لا توجد جروبات بعد. أنشئ جروب جديد من الأعلى.</p>`;
+        return;
+      }
+
+      gids.forEach((gid) => {
+        const g = state.groups[gid];
+        const msgs = g.messages || [];
+        const last = msgs[msgs.length - 1];
+        const preview = last
+          ? `${last.senderName || last.sender}: ${last.pending ? "⏳ " : ""}${decodeText(last.encoded)}`
+          : `${(g.members || []).length} أعضاء`;
+
+        const item = document.createElement("div");
+        item.className = "chat-item";
+        item.innerHTML = `
+          <div class="avatar-badge">${g.avatar || "👥"}</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">${g.name}</span>
+              <span class="chat-num">${(g.members || []).length} أعضاء</span>
+            </div>
+            <div class="chat-preview">${preview}</div>
+          </div>
+        `;
+        item.onclick = () => openGroupRoom(gid);
+        list.appendChild(item);
+      });
+    }
+
+    document.getElementById("searchBtn").onclick = async () => {
+      const q = document.getElementById("searchNumberInput").value.trim();
+      const err = document.getElementById("searchError");
+
+      if (!/^\d{4,11}$/.test(q)) {
+        err.textContent = "اكتب رقم صحيح من 4 إلى 11 خانة.";
+        return;
+      }
+      if (state.me && q === state.me.number) {
+        err.textContent = "ده رقمك أنت، ابحث عن رقم شخص آخر.";
+        return;
+      }
+
+      if (isOnlineNow()) {
+        try {
+          const remoteUser = await fbRequest(`users/${q}`);
+          if (remoteUser) {
+            state.users[q] = remoteUser;
+            saveState();
+          }
+        } catch {}
+      }
+
+      if (!state.users[q]) {
+        state.users[q] = {
+          number: q,
+          name: "مستخدم #" + q,
+          bio: "مستخدم Hamsa",
+          avatar: "💬"
+        };
+        saveState();
+      }
+
+      err.textContent = "";
+      openDirectRoom(q);
+    };
+
+    async function openDirectRoom(peerNumber) {
+      activeRoom = { type: "direct", id: peerNumber };
+      replyToMsg = null;
+      document.getElementById("replyBar").classList.add("hidden");
+
+      const peer = state.users[peerNumber] || { number: peerNumber, name: "#" + peerNumber, avatar: "💬" };
+      document.getElementById("peerAvatar").textContent = peer.avatar || "💬";
+      document.getElementById("peerName").textContent = peer.name || ("#" + peerNumber);
+      document.getElementById("peerNumber").textContent = "رقم: " + peerNumber;
+
+      if (!state.chats[peerNumber]) state.chats[peerNumber] = [];
+      renderMessages();
+      showScreen("chatScreen");
+      await syncFromFirebase();
+    }
+
+    async function openGroupRoom(groupId) {
+      activeRoom = { type: "group", id: groupId };
+      replyToMsg = null;
+      document.getElementById("replyBar").classList.add("hidden");
+
+      const g = state.groups[groupId];
+      document.getElementById("peerAvatar").textContent = g.avatar || "👥";
+      document.getElementById("peerName").textContent = g.name;
+      document.getElementById("peerNumber").textContent = `جروب • ${(g.members || []).length} أعضاء`;
+
+      if (!g.messages) g.messages = [];
+      renderMessages();
+      showScreen("chatScreen");
+      await syncFromFirebase();
+    }
+
+    function getCurrentMessagesArray() {
+      if (!activeRoom) return [];
+      if (activeRoom.type === "direct") {
+        return state.chats[activeRoom.id] || [];
+      }
+      return (state.groups[activeRoom.id] && state.groups[activeRoom.id].messages) || [];
+    }
+
+    function renderMessages() {
+      const box = document.getElementById("messagesBox");
+      box.innerHTML = "";
+      const msgs = getCurrentMessagesArray();
+
+      msgs.forEach((m) => {
+        const isOut = state.me && m.sender === state.me.number;
+        const plain = decodeText(m.encoded);
+        const div = document.createElement("div");
+        div.className = "msg " + (isOut ? "out" : "in");
+
+        let senderHtml = "";
+        if (activeRoom.type === "group" && !isOut) {
+          senderHtml = `<div class="sender-tag">${m.senderName || m.sender} (#${m.sender})</div>`;
+        }
+
+        let replyHtml = "";
+        if (m.replyTo) {
+          replyHtml = `<div class="reply-box">↩️ ${m.replyTo}</div>`;
+        }
+
+        const reactList = m.reactions ? Object.values(m.reactions) : [];
+        let reactHtml = "";
+        if (reactList.length > 0) {
+          reactHtml = `<div class="reactions-row">${reactList.map((r) => `<span class="react-chip">${r}</span>`).join("")}</div>`;
+        }
+
+        const statusHtml = isOut
+          ? (m.pending ? `<span class="tick-sent">⏳</span>` : computeTickHtml(m))
+          : "";
+
+        div.innerHTML = `
+          ${senderHtml}
+          ${replyHtml}
+          <div>${plain}</div>
+          ${reactHtml}
+          <div class="msg-actions">
+            <button onclick="setReply('${m.id}')">رد</button>
+            <button onclick="addReaction('${m.id}', '❤️')">❤️</button>
+            <button onclick="addReaction('${m.id}', '😂')">😂</button>
+            <button onclick="addReaction('${m.id}', '👍')">👍</button>
+            <button onclick="deleteMsg('${m.id}')" style="color:var(--danger);">حذف</button>
+          </div>
+          <div class="msg-footer">
+            <span>${m.time}</span>
+            <span>${statusHtml}</span>
+          </div>
+        `;
+        box.appendChild(div);
+      });
+
+      box.scrollTop = box.scrollHeight;
+    }
+
+    window.setReply = (msgId) => {
+      const msgs = getCurrentMessagesArray();
+      const found = msgs.find((x) => x.id === msgId);
+      if (!found) return;
+      replyToMsg = decodeText(found.encoded);
+      document.getElementById("replyTargetText").textContent = replyToMsg;
+      document.getElementById("replyBar").classList.remove("hidden");
+    };
+
+    document.getElementById("cancelReplyBtn").onclick = () => {
+      replyToMsg = null;
+      document.getElementById("replyBar").classList.add("hidden");
+    };
+
+    window.addReaction = async (msgId, emoji) => {
+      if (!activeRoom || !state.me) return;
+      const msgs = getCurrentMessagesArray();
+      const found = msgs.find((x) => x.id === msgId);
+      if (!found) return;
+      found.reactions = found.reactions || {};
+      found.reactions[state.me.number] = emoji;
+      saveState();
+      renderMessages();
+
+      if (isOnlineNow()) {
+        try {
+          if (activeRoom.type === "direct") {
+            const roomId = getDirectRoomId(state.me.number, activeRoom.id);
+            await fbRequest(`directChats/${roomId}/${msgId}/reactions/${state.me.number}`, "PUT", emoji);
+          } else {
+            await fbRequest(`groups/${activeRoom.id}/messages/${msgId}/reactions/${state.me.number}`, "PUT", emoji);
+          }
+        } catch {}
+      }
+    };
+
+    window.deleteMsg = async (msgId) => {
+      if (!activeRoom || !state.me) return;
+      if (activeRoom.type === "direct") {
+        state.chats[activeRoom.id] = (state.chats[activeRoom.id] || []).filter((x) => x.id !== msgId);
+        if (isOnlineNow()) {
+          try {
+            const roomId = getDirectRoomId(state.me.number, activeRoom.id);
+            await fbRequest(`directChats/${roomId}/${msgId}`, "DELETE");
+          } catch {}
+        }
+      } else if (state.groups[activeRoom.id]) {
+        state.groups[activeRoom.id].messages = (state.groups[activeRoom.id].messages || []).filter((x) => x.id !== msgId);
+        if (isOnlineNow()) {
+          try {
+            await fbRequest(`groups/${activeRoom.id}/messages/${msgId}`, "DELETE");
+          } catch {}
+        }
+      }
+      saveState();
+      renderMessages();
+      renderChatsList();
+      renderGroupsList();
+    };
+
+    document.getElementById("sendMsgBtn").onclick = sendMessage;
+    document.getElementById("msgInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+
+    async function sendMessage() {
+      const input = document.getElementById("msgInput");
+      const text = input.value.trim();
+      if (!text || !activeRoom || !state.me) return;
+
+      const now = new Date();
+      const timeStr = now.toTimeString().slice(0, 5);
+      const online = isOnlineNow();
+      const msgId = "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+
+      const msgObj = {
+        id: msgId,
+        ts: Date.now(),
+        sender: state.me.number,
+        senderName: state.me.name,
+        encoded: encodeText(text),
+        time: timeStr,
+        pending: !online,
+        deliveredBy: {},
+        seenBy: {},
+        replyTo: replyToMsg,
+        reactions: {}
+      };
+
+      if (activeRoom.type === "direct") {
+        state.chats[activeRoom.id] = state.chats[activeRoom.id] || [];
+        state.chats[activeRoom.id].push(msgObj);
+        if (online) {
+          try {
+            const roomId = getDirectRoomId(state.me.number, activeRoom.id);
+            await fbRequest(`directChats/${roomId}/${msgId}`, "PUT", msgObj);
+          } catch {
+            msgObj.pending = true;
+          }
+        }
+      } else {
+        state.groups[activeRoom.id].messages = state.groups[activeRoom.id].messages || [];
+        state.groups[activeRoom.id].messages.push(msgObj);
+        if (online) {
+          try {
+            await fbRequest(`groups/${activeRoom.id}/messages/${msgId}`, "PUT", msgObj);
+          } catch {
+            msgObj.pending = true;
+          }
+        }
+      }
+
+      input.value = "";
+      replyToMsg = null;
+      document.getElementById("replyBar").classList.add("hidden");
+      saveState();
+      renderMessages();
+      renderChatsList();
+      renderGroupsList();
+    }
+
+    document.getElementById("backToHomeBtn").onclick = async () => {
+      activeRoom = null;
+      showScreen("homeScreen");
+      renderChatsList();
+      renderGroupsList();
+      await syncFromFirebase();
+    };
+
+    document.getElementById("clearChatBtn").onclick = () => {
+      if (!activeRoom) return;
+      if (activeRoom.type === "direct") {
+        state.chats[activeRoom.id] = [];
+      } else if (state.groups[activeRoom.id]) {
+        state.groups[activeRoom.id].messages = [];
+      }
+      saveState();
+      renderMessages();
+      renderChatsList();
+      renderGroupsList();
+    };
+
+    document.getElementById("editProfileBtn").onclick = () => {
+      if (state.me) {
+        document.getElementById("regNumber").value = state.me.number;
+        document.getElementById("regName").value = state.me.name;
+        document.getElementById("regBio").value = state.me.bio;
+        document.getElementById("regPin").value = state.me.pin || "";
+        selectedAvatar = state.me.avatar;
+      }
+      renderAvatarGrid();
+      showScreen("setupScreen");
+    };
+
+    document.getElementById("themeBtn").onclick = () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
+    };
+
+    document.getElementById("toggleNetSim").onclick = () => {
+      state.simulatedOffline = !state.simulatedOffline;
+      saveState();
+      renderNetStatus();
+    };
+
+    window.addEventListener("online", renderNetStatus);
+    window.addEventListener("offline", renderNetStatus);
+
+    document.getElementById("lockBtn").onclick = () => {
+      if (!state.me || !state.me.pin) {
+        alert("اضبط رمز PIN من 4 أرقام في البروفايل الأول عشان تستخدم القفل.");
+        return;
+      }
+      document.getElementById("unlockPinInput").value = "";
+      document.getElementById("lockError").textContent = "";
+      document.getElementById("lockScreen").classList.remove("hidden");
+    };
+
+    document.getElementById("unlockBtn").onclick = () => {
+      const entered = document.getElementById("unlockPinInput").value.trim();
+      if (state.me && entered === state.me.pin) {
+        document.getElementById("lockScreen").classList.add("hidden");
+      } else {
+        document.getElementById("lockError").textContent = "الرمز غلط، حاول تاني.";
+      }
+    };
+
+    applyTheme();
+    renderAvatarGrid();
+    renderNetStatus();
+    if (state.me) {
+      renderHome();
+      showScreen("homeScreen");
+      syncFromFirebase();
+    } else {
+      showScreen("setupScreen");
+    }
+
+    setInterval(() => {
+      if (state.me && isOnlineNow()) {
+        syncFromFirebase();
+      }
+    }, 2500);
+  </script>
+</body>
+</html>
