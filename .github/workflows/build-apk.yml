@@ -27,9 +27,6 @@ jobs:
           distribution: "temurin"
           java-version: "17"
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Build Android project with Capacitor
         run: |
           mkdir -p www
