@@ -19,6 +19,7 @@
       --danger: #ef4444;
       --warning: #f59e0b;
       --seen: #53bdeb;
+      --online: #22c55e;
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
@@ -36,6 +37,7 @@
       --danger: #dc2626;
       --warning: #d97706;
       --seen: #0284c7;
+      --online: #16a34a;
       --shadow: 0 8px 24px rgba(17, 27, 33, 0.08);
     }
 
@@ -72,11 +74,11 @@
 
     .topbar {
       background: var(--surface-2);
-      padding: 12px 14px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       border-bottom: 1px solid var(--border);
       z-index: 5;
     }
@@ -84,25 +86,26 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+      min-width: 0;
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #10b981, #047857);
+      background: var(--accent);
       display: grid;
       place-items: center;
       color: #fff;
       font-weight: 800;
-      font-size: 18px;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+      font-size: 17px;
+      flex-shrink: 0;
     }
 
     .brand-title {
       font-weight: 800;
-      font-size: 17px;
+      font-size: 16px;
       line-height: 1.1;
     }
 
@@ -110,6 +113,9 @@
       font-size: 11px;
       color: var(--muted);
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .icon-btn {
@@ -117,12 +123,13 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 13px;
+      padding: 6px 9px;
+      font-size: 12px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+      white-space: nowrap;
     }
 
     .icon-btn:active {
@@ -148,26 +155,26 @@
     .screen {
       flex: 1;
       overflow-y: auto;
-      padding: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .card {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
+      padding: 14px;
     }
 
     h2 {
       margin: 0 0 6px;
-      font-size: 20px;
+      font-size: 19px;
     }
 
     p.hint {
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       font-size: 13px;
       color: var(--muted);
       line-height: 1.5;
@@ -175,19 +182,19 @@
 
     label {
       display: block;
-      font-size: 13px;
-      margin-bottom: 6px;
+      font-size: 12.5px;
+      margin-bottom: 5px;
       color: var(--muted);
     }
 
     input {
       width: 100%;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
-      font-size: 15px;
+      font-size: 14.5px;
       outline: none;
       font-family: inherit;
     }
@@ -197,14 +204,14 @@
     }
 
     .field {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .avatar-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .avatar-opt {
@@ -225,13 +232,13 @@
 
     .btn-primary {
       width: 100%;
-      padding: 12px 16px;
+      padding: 11px 14px;
       border: none;
       border-radius: 12px;
       background: var(--accent);
       color: #fff;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14.5px;
       cursor: pointer;
     }
 
@@ -246,7 +253,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-radius: 14px;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -256,6 +263,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .avatar-badge {
@@ -275,20 +283,25 @@
       gap: 8px;
     }
 
-    .tabs-row {
+    .tabs-3 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
     }
 
     .tab-btn {
-      padding: 9px;
+      padding: 8px 6px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--muted);
       font-weight: 700;
+      font-size: 12.5px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
     }
 
     .tab-btn.active {
@@ -297,11 +310,42 @@
       border-color: var(--accent);
     }
 
+    .unread-badge {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
     .chat-item {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 12px;
+      padding: 11px 12px;
       border-radius: 14px;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -322,21 +366,36 @@
 
     .chat-name {
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .chat-num {
       font-size: 11px;
       color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .presence-online {
+      color: var(--online);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .presence-offline {
+      color: var(--muted);
+      font-size: 11.5px;
     }
 
     .chat-preview {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .chat-room {
@@ -464,44 +523,89 @@
       font-size: 12px;
     }
 
+    .emoji-picker {
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 115px;
+      overflow-y: auto;
+    }
+
+    .emoji-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 7px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
     .composer {
       background: var(--surface);
-      padding: 10px;
+      padding: 8px 10px;
       display: flex;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
       border-top: 1px solid var(--border);
     }
 
     .composer input {
       flex: 1;
-      padding: 10px 14px;
+      padding: 10px 13px;
       border-radius: 999px;
     }
 
     .send-btn {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: none;
       background: var(--accent);
       color: #fff;
-      font-size: 17px;
+      font-size: 16px;
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .lock-screen {
+    .lock-screen, .modal-sheet {
       position: absolute;
       inset: 0;
-      background: var(--surface);
-      z-index: 20;
+      background: rgba(11, 20, 26, 0.88);
+      z-index: 30;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      text-align: center;
+      padding: 16px;
+    }
+
+    .sheet-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 85vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .palette-72 {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 7px;
+    }
+
+    .color-dot {
+      height: 34px;
+      border-radius: 9px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
     }
 
     .member-chips {
@@ -517,6 +621,9 @@
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
   </style>
 </head>
@@ -530,7 +637,8 @@
           <div class="brand-sub" id="topbarStatus">Firebase متصل • ✓ / ✓✓ / ✓✓✓</div>
         </div>
       </div>
-      <div style="display:flex; gap:6px;">
+      <div style="display:flex; gap:5px;">
+        <button class="icon-btn" id="colorPickerBtn">🎨 اختار لونك</button>
         <button class="icon-btn" id="lockBtn" title="قفل التطبيق">🔒</button>
         <button class="icon-btn" id="themeBtn" title="تبديل الوضع">🌓</button>
       </div>
@@ -590,31 +698,43 @@
         <button class="icon-btn" id="editProfileBtn">تعديل</button>
       </div>
 
-      <div class="tabs-row">
-        <button class="tab-btn active" id="tabDirectBtn">💬 محادثات فردية</button>
+      <div class="tabs-3">
+        <button class="tab-btn active" id="tabChatsBtn">
+          💬 المحادثات <span class="unread-badge" id="unreadBadgeCount">0</span>
+        </button>
         <button class="tab-btn" id="tabGroupsBtn">👥 الجروبات</button>
+        <button class="tab-btn" id="tabMembersBtn">📇 الأعضاء</button>
       </div>
 
-      <!-- Direct Tab -->
-      <div id="directSection" style="display:flex; flex-direction:column; gap:12px;">
-        <div class="card" style="padding:12px;">
-          <label style="margin-bottom:8px;">ابحث عن شخص برقم من 4 إلى 11 خانة</label>
+      <!-- Chats Tab (Only people you talked with + Unread filter) -->
+      <div id="chatsSection" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="card" style="padding:11px;">
+          <label style="margin-bottom:6px;">ابحث عن شخص برقم من 4 إلى 11 خانة</label>
           <div class="search-row">
             <input type="tel" id="searchNumberInput" maxlength="11" placeholder="اكتب رقم الشخص..." />
-            <button class="btn-primary" style="width:auto; padding:0 16px;" id="searchBtn">بحث</button>
+            <button class="btn-primary" style="width:auto; padding:0 15px;" id="searchBtn">بحث</button>
           </div>
           <div class="error-text" id="searchError"></div>
         </div>
+
+        <div class="filter-pills">
+          <button class="pill-btn active" id="filterAllChatsBtn">الكل</button>
+          <button class="pill-btn" id="filterUnreadChatsBtn">غير مقروءة (Unread)</button>
+        </div>
+
         <div id="chatsList" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
       <!-- Groups Tab -->
-      <div id="groupsSection" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+      <div id="groupsSection" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
         <div class="card" style="padding:12px;">
           <label>اسم الجروب الجديد</label>
           <div class="field">
             <input type="text" id="newGroupName" maxlength="35" placeholder="مثال: شلة الدفعة" />
           </div>
+
+          <label>شكل / أفاتار الجروب</label>
+          <div class="avatar-grid" id="groupAvatarGrid" style="margin-bottom:10px;"></div>
 
           <label>إضافة عضو برقم (من 4 إلى 11 رقم)</label>
           <div class="search-row">
@@ -624,25 +744,37 @@
           <div class="member-chips" id="draftMembersBox"></div>
           <div class="error-text" id="groupError"></div>
 
-          <button class="btn-primary" style="margin-top:10px;" id="createGroupBtn">إنشاء الجروب</button>
+          <button class="btn-primary" style="margin-top:8px;" id="createGroupBtn">إنشاء الجروب</button>
         </div>
 
         <div id="groupsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <!-- Members Tab (All app members) -->
+      <div id="membersSection" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
+        <div class="card" style="padding:10px 12px;">
+          <div style="font-weight:700; font-size:14px;">أعضاء Hamsa</div>
+          <div class="hint" style="margin:2px 0 0;">كل الأشخاص المسجلين على التطبيق لبدء محادثة جديدة</div>
+        </div>
+        <div id="membersList" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
     </div>
 
     <!-- Chat / Group Room -->
     <div class="chat-room hidden" id="chatScreen">
       <div class="topbar" style="background:var(--surface);">
-        <div style="display:flex; align-items:center; gap:10px;">
+        <div style="display:flex; align-items:center; gap:9px; min-width:0;">
           <button class="icon-btn" id="backToHomeBtn">→</button>
           <div class="avatar-badge" id="peerAvatar" style="width:36px; height:36px; font-size:17px;">🙂</div>
-          <div>
+          <div style="min-width:0;">
             <div style="font-weight:700; font-size:14px;" id="peerName">المستخدم</div>
             <div style="font-size:11px; color:var(--muted);" id="peerNumber">رقم: ----</div>
           </div>
         </div>
-        <button class="icon-btn" id="clearChatBtn" title="مسح المحادثة محلياً">🗑️</button>
+        <div style="display:flex; gap:5px;">
+          <button class="icon-btn hidden" id="manageGroupRoomBtn">إدارة الجروب</button>
+          <button class="icon-btn" id="clearChatBtn" title="مسح المحادثة محلياً">🗑️</button>
+        </div>
       </div>
 
       <div class="messages" id="messagesBox"></div>
@@ -652,14 +784,59 @@
         <button class="icon-btn" style="padding:2px 7px;" id="cancelReplyBtn">✕</button>
       </div>
 
+      <div class="emoji-picker hidden" id="emojiPicker"></div>
+
       <div class="composer">
+        <button class="icon-btn" id="emojiToggleBtn" title="إيموجي">😊</button>
         <input type="text" id="msgInput" placeholder="اكتب رسالتك..." />
         <button class="send-btn" id="sendMsgBtn">➤</button>
       </div>
     </div>
 
+    <!-- Color Picker Modal (72 Colors & Mixes) -->
+    <div class="modal-sheet hidden" id="colorModal">
+      <div class="sheet-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <b>🎨 اختار لونك (72 لون وميكس)</b>
+          <button class="icon-btn" id="closeColorModalBtn">✕</button>
+        </div>
+        <div class="palette-72" id="paletteGrid"></div>
+      </div>
+    </div>
+
+    <!-- Manage Group Modal (Edit Name, Avatar, Add/Remove Members) -->
+    <div class="modal-sheet hidden" id="manageGroupModal">
+      <div class="sheet-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <b>⚙️ إدارة الجروب</b>
+          <button class="icon-btn" id="closeManageGroupBtn">✕</button>
+        </div>
+        <div class="field">
+          <label>تعديل اسم الجروب</label>
+          <input type="text" id="editGroupNameInput" maxlength="35" />
+        </div>
+        <div class="field">
+          <label>تعديل شكل الجروب</label>
+          <div class="avatar-grid" id="editGroupAvatarGrid"></div>
+        </div>
+        <div class="field">
+          <label>إضافة عضو برقم (4 إلى 11 رقم)</label>
+          <div class="search-row">
+            <input type="tel" id="editGroupAddMemberInput" maxlength="11" placeholder="رقم العضو..." />
+            <button class="icon-btn" id="confirmAddGroupMemberBtn">إضافة</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>أعضاء الجروب الحاليون (اضغط ✕ لإخراج عضو)</label>
+          <div class="member-chips" id="currentGroupMembersChips"></div>
+        </div>
+        <button class="btn-primary" id="saveGroupEditsBtn">حفظ تغييرات الجروب</button>
+        <button class="icon-btn" style="justify-content:center; color:var(--danger); border-color:var(--danger);" id="leaveCurrentGroupBtn">مغادرة الجروب</button>
+      </div>
+    </div>
+
     <!-- PIN Lock Screen -->
-    <div class="lock-screen hidden" id="lockScreen">
+    <div class="lock-screen hidden" id="lockScreen" style="flex-direction:column; text-align:center;">
       <div class="brand-icon" style="width:54px; height:54px; font-size:24px; margin-bottom:12px;">🔒</div>
       <h2>Hamsa مقفول</h2>
       <p class="hint">أدخل رمز الـ PIN المكون من 4 أرقام لفتح محادثاتك</p>
@@ -672,7 +849,26 @@
   <script>
     const FIREBASE_DB_URL = "https://hamsa-app-583bc-default-rtdb.firebaseio.com";
     const AVATARS = ["😎", "🦊", "🦁", "🐼", "🚀", "⚡", "🎯", "🌙", "🔥", "🎧", "🛡️", "💬"];
-    const STORAGE_KEY = "hamsa_state_v3";
+    const GROUP_AVATARS = ["👥", "🔥", "⚡", "⚽", "🎓", "👑", "🚀", "💬", "🎮", "🏆", "🌙", "✨"];
+    const EMOJIS = [
+      "😂", "❤️", "🔥", "👍", "👏", "😍", "😭", "🙏", "🤝", "🎉",
+      "✨", "💯", "😅", "🤔", "😎", "🤩", "😢", "😡", "🫡", "🫶",
+      "⚽", "🏆", "📱", "💬", "🌙", "⭐", "🚀", "🎵", "👌", "🙌"
+    ];
+
+    const COLORS_72 = [
+      "#00a884", "#10b981", "#22c55e", "#059669", "#047857", "#14b8a6", "#0d9488", "#06b6d4",
+      "#0ea5e9", "#0284c7", "#3b82f6", "#2563eb", "#1d4ed8", "#6366f1", "#4f46e5", "#8b5cf6",
+      "#7c3aed", "#a855f7", "#9333ea", "#d946ef", "#c026d3", "#ec4899", "#db2777", "#f43f5e",
+      "#e11d48", "#ef4444", "#dc2626", "#f97316", "#ea580c", "#f59e0b", "#d97706", "#eab308",
+      "#ca8a04", "#84cc16", "#65a30d", "#34d399", "#2dd4bf", "#38bdf8", "#60a5fa", "#818cf8",
+      "#a78bfa", "#c084fc", "#e879f9", "#f472b6", "#fb7185", "#f87171", "#fb923c", "#fbbf24",
+      "#a3e635", "#4ade80", "#22d3ee", "#93c5fd", "#c4b5fd", "#f0abfc", "#fda4af", "#fde047",
+      "#00f5d4", "#00bbf9", "#9b5de5", "#f15bb5", "#fee440", "#ff595e", "#ffca3a", "#8ac926",
+      "#1982c4", "#6a4c93", "#ff7b54", "#ffb26b", "#ffd56b", "#939b62", "#38a3a5", "#57cc99"
+    ];
+
+    const STORAGE_KEY = "hamsa_state_v4";
 
     function encodeText(plain) {
       return btoa(unescape(encodeURIComponent(plain)));
@@ -690,19 +886,25 @@
       if (saved) return JSON.parse(saved);
       return {
         theme: "dark",
+        accentColor: "#00a884",
         simulatedOffline: false,
         me: null,
         users: {},
         chats: {},
-        groups: {}
+        groups: {},
+        lastReadTs: {}
       };
     }
 
     let state = loadState();
+    state.lastReadTs = state.lastReadTs || {};
     let activeRoom = null; // { type: "direct" | "group", id: string }
     let replyToMsg = null;
     let selectedAvatar = AVATARS[0];
+    let selectedGroupAvatar = GROUP_AVATARS[0];
+    let editGroupAvatarVal = GROUP_AVATARS[0];
     let draftMembers = [];
+    let chatFilterMode = "all"; // "all" | "unread"
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -714,6 +916,58 @@
 
     function getDirectRoomId(numA, numB) {
       return [String(numA), String(numB)].sort().join("_");
+    }
+
+    function applyAccentColor(hex) {
+      state.accentColor = hex || "#00a884";
+      document.documentElement.style.setProperty("--accent", state.accentColor);
+      document.documentElement.style.setProperty("--accent-soft", state.accentColor + "26");
+      saveState();
+    }
+
+    function renderColorPalette() {
+      const grid = document.getElementById("paletteGrid");
+      grid.innerHTML = "";
+      COLORS_72.forEach((hex) => {
+        const div = document.createElement("div");
+        div.className = "color-dot";
+        div.style.background = hex;
+        div.title = hex;
+        div.onclick = () => {
+          applyAccentColor(hex);
+          document.getElementById("colorModal").classList.add("hidden");
+        };
+        grid.appendChild(div);
+      });
+    }
+
+    async function requestNotificationPermissionOnLaunch() {
+      try {
+        const capLocal = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
+        if (capLocal && typeof capLocal.requestPermissions === "function") {
+          await capLocal.requestPermissions();
+        } else if ("Notification" in window && Notification.permission === "default") {
+          await Notification.requestPermission();
+        }
+      } catch {}
+    }
+
+    async function showLocalAlert(title, body) {
+      try {
+        const capLocal = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
+        if (capLocal && typeof capLocal.schedule === "function") {
+          await capLocal.schedule({
+            notifications: [{
+              title,
+              body,
+              id: Math.floor(Math.random() * 900000) + 1000,
+              schedule: { at: new Date(Date.now() + 250) }
+            }]
+          });
+        } else if ("Notification" in window && Notification.permission === "granted") {
+          new Notification(title, { body });
+        }
+      } catch {}
     }
 
     async function fbRequest(path, method = "GET", body = null) {
@@ -730,21 +984,22 @@
       return await res.json();
     }
 
-    // 1 tick = sent to server; 2 ticks = delivered to recipient device; 3 ticks = seen in open chat
+    function isUserOnline(num) {
+      const u = state.users[num];
+      if (!u || !u.online) return false;
+      const lastSeen = Number(u.lastSeen || 0);
+      return (Date.now() - lastSeen) < 12000;
+    }
+
     function computeTickHtml(msg) {
       const seenCount = Object.keys(msg.seenBy || {}).length;
       const deliveredCount = Object.keys(msg.deliveredBy || {}).length;
-
-      if (seenCount > 0) {
-        return `<span class="tick-seen" title="تمت القراءة">✓✓✓</span>`;
-      }
-      if (deliveredCount > 0) {
-        return `<span class="tick-delivered" title="تم التسليم">✓✓</span>`;
-      }
+      if (seenCount > 0) return `<span class="tick-seen" title="تمت القراءة">✓✓✓</span>`;
+      if (deliveredCount > 0) return `<span class="tick-delivered" title="تم التسليم">✓✓</span>`;
       return `<span class="tick-sent" title="تم الإرسال">✓</span>`;
     }
 
-    async function updatePresence() {
+    async function updatePresence(isOnlineFlag = true) {
       if (!state.me || !isOnlineNow()) return;
       try {
         await fbRequest(`users/${state.me.number}`, "PATCH", {
@@ -752,20 +1007,38 @@
           name: state.me.name,
           bio: state.me.bio,
           avatar: state.me.avatar,
-          online: true,
+          online: Boolean(isOnlineFlag),
           lastSeen: Date.now()
         });
       } catch {}
     }
 
+    function getUnreadCountForPeer(peerNum) {
+      const myNum = state.me && state.me.number;
+      if (!myNum) return 0;
+      const msgs = state.chats[peerNum] || [];
+      const lastRead = Number(state.lastReadTs["u_" + peerNum] || 0);
+      return msgs.filter((m) => m.sender !== myNum && (m.ts || 0) > lastRead).length;
+    }
+
+    function getLastActivityTsForPeer(peerNum) {
+      const msgs = state.chats[peerNum] || [];
+      const lastMsgTs = msgs.length > 0 ? Number(msgs[msgs.length - 1].ts || 0) : 0;
+      const uTs = Number((state.users[peerNum] && state.users[peerNum].lastContactTs) || 0);
+      return Math.max(lastMsgTs, uTs);
+    }
+
     async function syncFromFirebase() {
       if (!state.me || !isOnlineNow()) return;
       try {
-        await updatePresence();
+        await updatePresence(true);
 
         const remoteUsers = await fbRequest("users");
         if (remoteUsers && typeof remoteUsers === "object") {
-          state.users = { ...state.users, ...remoteUsers };
+          for (const k of Object.keys(remoteUsers)) {
+            const prevLocal = state.users[k] || {};
+            state.users[k] = { ...prevLocal, ...remoteUsers[k] };
+          }
         }
 
         const remoteDirects = await fbRequest("directChats");
@@ -776,6 +1049,9 @@
             const parts = roomId.split("_");
             if (!parts.includes(myNum)) continue;
             const peerNum = parts[0] === myNum ? parts[1] : parts[0];
+            const prevArr = state.chats[peerNum] || [];
+            const prevLastTs = prevArr.length > 0 ? Number(prevArr[prevArr.length - 1].ts || 0) : 0;
+
             const msgsObj = remoteDirects[roomId] || {};
             const arr = Object.values(msgsObj).sort((a, b) => (a.ts || 0) - (b.ts || 0));
 
@@ -786,13 +1062,31 @@
                   await fbRequest(`directChats/${roomId}/${m.id}/deliveredBy/${myNum}`, "PUT", Date.now());
                   m.deliveredBy = { ...(m.deliveredBy || {}), [myNum]: Date.now() };
                 }
-                if (isViewingNow && (!m.seenBy || !m.seenBy[myNum])) {
-                  await fbRequest(`directChats/${roomId}/${m.id}/seenBy/${myNum}`, "PUT", Date.now());
-                  m.seenBy = { ...(m.seenBy || {}), [myNum]: Date.now() };
+                if (isViewingNow) {
+                  state.lastReadTs["u_" + peerNum] = Math.max(Number(state.lastReadTs["u_" + peerNum] || 0), Number(m.ts || 0));
+                  if (!m.seenBy || !m.seenBy[myNum]) {
+                    await fbRequest(`directChats/${roomId}/${m.id}/seenBy/${myNum}`, "PUT", Date.now());
+                    m.seenBy = { ...(m.seenBy || {}), [myNum]: Date.now() };
+                  }
                 }
               }
             }
+
             state.chats[peerNum] = arr;
+            if (arr.length > 0) {
+              const latestMsg = arr[arr.length - 1];
+              state.users[peerNum] = {
+                ...(state.users[peerNum] || { number: peerNum, name: "#" + peerNum, avatar: "💬" }),
+                contacted: true,
+                lastContactTs: Math.max(Number((state.users[peerNum] && state.users[peerNum].lastContactTs) || 0), Number(latestMsg.ts || 0))
+              };
+
+              const isViewingNow = activeRoom && activeRoom.type === "direct" && activeRoom.id === peerNum;
+              if (latestMsg.sender !== myNum && (latestMsg.ts || 0) > prevLastTs && !isViewingNow) {
+                const senderTitle = (state.users[peerNum] && state.users[peerNum].name) || ("#" + peerNum);
+                showLocalAlert("رسالة جديدة من " + senderTitle, decodeText(latestMsg.encoded));
+              }
+            }
           }
         }
 
@@ -835,7 +1129,11 @@
         if (state.me) {
           renderChatsList();
           renderGroupsList();
-          if (activeRoom) renderMessages();
+          renderMembersList();
+          if (activeRoom) {
+            renderMessages();
+            refreshRoomHeaderStatus();
+          }
         }
       } catch {}
     }
@@ -902,6 +1200,7 @@
         bar.classList.add("offline");
         text.textContent = "🟠 أوف لاين — الرسائل تُحفظ وتُرسل تلقائياً عند الاتصال";
         btn.textContent = "تشغيل النت";
+        updatePresence(false);
       }
     }
 
@@ -916,6 +1215,18 @@
           selectedAvatar = av;
           renderAvatarGrid();
         };
+        grid.appendChild(div);
+      });
+    }
+
+    function renderGroupAvatarChoices(containerId, currentVal, onPick) {
+      const grid = document.getElementById(containerId);
+      grid.innerHTML = "";
+      GROUP_AVATARS.forEach((av) => {
+        const div = document.createElement("div");
+        div.className = "avatar-opt" + (av === currentVal ? " selected" : "");
+        div.textContent = av;
+        div.onclick = () => onPick(av);
         grid.appendChild(div);
       });
     }
@@ -955,14 +1266,17 @@
         pin: pin || null
       };
       state.users[num] = {
+        ...(state.users[num] || {}),
         number: num,
         name,
         bio: state.me.bio,
-        avatar: selectedAvatar
+        avatar: selectedAvatar,
+        online: true,
+        lastSeen: Date.now()
       };
 
       saveState();
-      await updatePresence();
+      await updatePresence(true);
       await syncFromFirebase();
       renderHome();
       showScreen("homeScreen");
@@ -975,40 +1289,89 @@
       document.getElementById("myNumberView").textContent = "رقمك: " + state.me.number;
       renderChatsList();
       renderGroupsList();
+      renderMembersList();
     }
 
-    document.getElementById("tabDirectBtn").onclick = () => {
-      document.getElementById("tabDirectBtn").classList.add("active");
-      document.getElementById("tabGroupsBtn").classList.remove("active");
-      document.getElementById("directSection").classList.remove("hidden");
-      document.getElementById("groupsSection").classList.add("hidden");
+    function switchMainTab(tabName) {
+      ["chats", "groups", "members"].forEach((t) => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById("tab" + cap + "Btn").classList.toggle("active", t === tabName);
+        document.getElementById(t + "Section").classList.toggle("hidden", t !== tabName);
+      });
+      if (tabName === "groups") {
+        renderGroupAvatarChoices("groupAvatarGrid", selectedGroupAvatar, (av) => {
+          selectedGroupAvatar = av;
+          renderGroupAvatarChoices("groupAvatarGrid", selectedGroupAvatar, arguments.callee);
+        });
+        renderDraftMembers();
+      }
+      if (tabName === "members") renderMembersList();
+    }
+
+    document.getElementById("tabChatsBtn").onclick = () => switchMainTab("chats");
+    document.getElementById("tabGroupsBtn").onclick = () => switchMainTab("groups");
+    document.getElementById("tabMembersBtn").onclick = () => switchMainTab("members");
+
+    document.getElementById("filterAllChatsBtn").onclick = () => {
+      chatFilterMode = "all";
+      document.getElementById("filterAllChatsBtn").classList.add("active");
+      document.getElementById("filterUnreadChatsBtn").classList.remove("active");
+      renderChatsList();
     };
 
-    document.getElementById("tabGroupsBtn").onclick = () => {
-      document.getElementById("tabGroupsBtn").classList.add("active");
-      document.getElementById("tabDirectBtn").classList.remove("active");
-      document.getElementById("groupsSection").classList.remove("hidden");
-      document.getElementById("directSection").classList.add("hidden");
-      renderDraftMembers();
+    document.getElementById("filterUnreadChatsBtn").onclick = () => {
+      chatFilterMode = "unread";
+      document.getElementById("filterUnreadChatsBtn").classList.add("active");
+      document.getElementById("filterAllChatsBtn").classList.remove("active");
+      renderChatsList();
     };
 
     function renderChatsList() {
       const list = document.getElementById("chatsList");
       list.innerHTML = "";
-      const peers = Object.keys(state.users).filter((n) => !state.me || n !== state.me.number);
+      const myNum = state.me && state.me.number;
 
-      if (peers.length === 0) {
-        list.innerHTML = `<p class="hint">لا توجد محادثات بعد. ابحث برقم شخص لبدء الشات.</p>`;
+      const allPeerNums = Array.from(new Set([
+        ...Object.keys(state.chats || {}),
+        ...Object.keys(state.users || {}).filter((n) => {
+          const u = state.users[n];
+          return u && (u.contacted || Number(u.lastContactTs || 0) > 0);
+        })
+      ])).filter((n) => n && n !== myNum);
+
+      let totalUnread = 0;
+      const rows = allPeerNums.map((num) => {
+        const unread = getUnreadCountForPeer(num);
+        totalUnread += unread;
+        return {
+          num,
+          unread,
+          lastTs: getLastActivityTsForPeer(num)
+        };
+      });
+
+      document.getElementById("unreadBadgeCount").textContent = String(totalUnread);
+
+      const filtered = rows
+        .filter((r) => chatFilterMode === "all" || r.unread > 0)
+        .sort((a, b) => b.lastTs - a.lastTs);
+
+      if (filtered.length === 0) {
+        list.innerHTML = chatFilterMode === "unread"
+          ? `<p class="hint">لا توجد رسائل غير مقروءة حالياً.</p>`
+          : `<p class="hint">لا توجد محادثات بعد. ابحث برقم شخص أو اختر عضواً من تبويب (الأعضاء).</p>`;
         return;
       }
 
-      peers.forEach((num) => {
-        const u = state.users[num];
+      filtered.forEach(({ num, unread }) => {
+        const u = state.users[num] || { number: num, name: "#" + num, avatar: "💬" };
         const msgs = state.chats[num] || [];
         const last = msgs[msgs.length - 1];
         const preview = last
           ? (last.pending ? "⏳ " : "") + decodeText(last.encoded)
           : (u.bio || "اضغط لبدء المحادثة");
+        const online = isUserOnline(num);
+        const timeText = last && last.time ? last.time : "";
 
         const item = document.createElement("div");
         item.className = "chat-item";
@@ -1017,9 +1380,44 @@
           <div class="chat-meta">
             <div class="chat-top">
               <span class="chat-name">${u.name || ("#" + u.number)}</span>
-              <span class="chat-num">#${u.number}</span>
+              <span class="chat-num">${timeText}</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:2px;">
+              <span class="${online ? "presence-online" : "presence-offline"}">${online ? "● Online" : "● Offline"}</span>
+              ${unread > 0 ? `<span class="unread-badge">${unread}</span>` : `<span class="chat-num">#${u.number}</span>`}
             </div>
             <div class="chat-preview">${preview}</div>
+          </div>
+        `;
+        item.onclick = () => openDirectRoom(num);
+        list.appendChild(item);
+      });
+    }
+
+    function renderMembersList() {
+      const list = document.getElementById("membersList");
+      list.innerHTML = "";
+      const myNum = state.me && state.me.number;
+      const members = Object.keys(state.users || {}).filter((n) => n && n !== myNum);
+
+      if (members.length === 0) {
+        list.innerHTML = `<p class="hint">لا يوجد أعضاء آخرون ظاهرون بعد.</p>`;
+        return;
+      }
+
+      members.forEach((num) => {
+        const u = state.users[num];
+        const online = isUserOnline(num);
+        const item = document.createElement("div");
+        item.className = "chat-item";
+        item.innerHTML = `
+          <div class="avatar-badge">${u.avatar || "🙂"}</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">${u.name || ("#" + u.number)}</span>
+              <span class="${online ? "presence-online" : "presence-offline"}">${online ? "● Online" : "● Offline"}</span>
+            </div>
+            <div class="chat-preview">${u.bio || ("رقم: #" + u.number)}</div>
           </div>
         `;
         item.onclick = () => openDirectRoom(num);
@@ -1079,7 +1477,7 @@
       const groupObj = {
         id: gid,
         name: gName,
-        avatar: "👥",
+        avatar: selectedGroupAvatar,
         members,
         messages: {}
       };
@@ -1155,7 +1553,7 @@
         try {
           const remoteUser = await fbRequest(`users/${q}`);
           if (remoteUser) {
-            state.users[q] = remoteUser;
+            state.users[q] = { ...(state.users[q] || {}), ...remoteUser };
             saveState();
           }
         } catch {}
@@ -1168,25 +1566,50 @@
           bio: "مستخدم Hamsa",
           avatar: "💬"
         };
-        saveState();
       }
+      state.users[q].contacted = true;
+      state.users[q].lastContactTs = Math.max(Number(state.users[q].lastContactTs || 0), Date.now());
+      saveState();
 
       err.textContent = "";
       openDirectRoom(q);
     };
 
+    function refreshRoomHeaderStatus() {
+      if (!activeRoom) return;
+      if (activeRoom.type === "direct") {
+        const peerNumber = activeRoom.id;
+        const peer = state.users[peerNumber] || { number: peerNumber, name: "#" + peerNumber, avatar: "💬" };
+        const online = isUserOnline(peerNumber);
+        document.getElementById("peerAvatar").textContent = peer.avatar || "💬";
+        document.getElementById("peerName").textContent = peer.name || ("#" + peerNumber);
+        document.getElementById("peerNumber").innerHTML = `رقم: ${peerNumber} • <span class="${online ? "presence-online" : "presence-offline"}">${online ? "Online" : "Offline"}</span>`;
+        document.getElementById("manageGroupRoomBtn").classList.add("hidden");
+      } else {
+        const g = state.groups[activeRoom.id];
+        if (!g) return;
+        document.getElementById("peerAvatar").textContent = g.avatar || "👥";
+        document.getElementById("peerName").textContent = g.name;
+        document.getElementById("peerNumber").textContent = `جروب • ${(g.members || []).length} أعضاء`;
+        document.getElementById("manageGroupRoomBtn").classList.remove("hidden");
+      }
+    }
+
     async function openDirectRoom(peerNumber) {
       activeRoom = { type: "direct", id: peerNumber };
       replyToMsg = null;
       document.getElementById("replyBar").classList.add("hidden");
-
-      const peer = state.users[peerNumber] || { number: peerNumber, name: "#" + peerNumber, avatar: "💬" };
-      document.getElementById("peerAvatar").textContent = peer.avatar || "💬";
-      document.getElementById("peerName").textContent = peer.name || ("#" + peerNumber);
-      document.getElementById("peerNumber").textContent = "رقم: " + peerNumber;
+      document.getElementById("emojiPicker").classList.add("hidden");
 
       if (!state.chats[peerNumber]) state.chats[peerNumber] = [];
+      const msgs = state.chats[peerNumber];
+      const maxTs = msgs.length > 0 ? Math.max(...msgs.map((m) => Number(m.ts || 0))) : Date.now();
+      state.lastReadTs["u_" + peerNumber] = Math.max(Number(state.lastReadTs["u_" + peerNumber] || 0), maxTs);
+      saveState();
+
+      refreshRoomHeaderStatus();
       renderMessages();
+      renderChatsList();
       showScreen("chatScreen");
       await syncFromFirebase();
     }
@@ -1195,17 +1618,105 @@
       activeRoom = { type: "group", id: groupId };
       replyToMsg = null;
       document.getElementById("replyBar").classList.add("hidden");
+      document.getElementById("emojiPicker").classList.add("hidden");
 
       const g = state.groups[groupId];
-      document.getElementById("peerAvatar").textContent = g.avatar || "👥";
-      document.getElementById("peerName").textContent = g.name;
-      document.getElementById("peerNumber").textContent = `جروب • ${(g.members || []).length} أعضاء`;
-
       if (!g.messages) g.messages = [];
+      refreshRoomHeaderStatus();
       renderMessages();
       showScreen("chatScreen");
       await syncFromFirebase();
     }
+
+    // Group Management Modal
+    let tempGroupMembers = [];
+    document.getElementById("manageGroupRoomBtn").onclick = () => {
+      if (!activeRoom || activeRoom.type !== "group") return;
+      const g = state.groups[activeRoom.id];
+      if (!g) return;
+      document.getElementById("editGroupNameInput").value = g.name;
+      editGroupAvatarVal = g.avatar || "👥";
+      tempGroupMembers = [...(g.members || [])];
+      renderEditGroupModalUI();
+      document.getElementById("manageGroupModal").classList.remove("hidden");
+    };
+
+    function renderEditGroupModalUI() {
+      renderGroupAvatarChoices("editGroupAvatarGrid", editGroupAvatarVal, (av) => {
+        editGroupAvatarVal = av;
+        renderEditGroupModalUI();
+      });
+
+      const chips = document.getElementById("currentGroupMembersChips");
+      chips.innerHTML = tempGroupMembers.map((m) => {
+        const canRemove = !state.me || m !== state.me.number;
+        return `<span class="chip">#${m} ${canRemove ? `<button onclick="removeTempMember('${m}')" style="background:none;border:none;color:var(--danger);cursor:pointer;">✕</button>` : ""}</span>`;
+      }).join("");
+    }
+
+    window.removeTempMember = (num) => {
+      tempGroupMembers = tempGroupMembers.filter((x) => x !== num);
+      renderEditGroupModalUI();
+    };
+
+    document.getElementById("confirmAddGroupMemberBtn").onclick = () => {
+      const val = document.getElementById("editGroupAddMemberInput").value.trim();
+      if (!/^\d{4,11}$/.test(val)) return;
+      if (!tempGroupMembers.includes(val)) tempGroupMembers.push(val);
+      document.getElementById("editGroupAddMemberInput").value = "";
+      renderEditGroupModalUI();
+    };
+
+    document.getElementById("saveGroupEditsBtn").onclick = async () => {
+      if (!activeRoom || activeRoom.type !== "group") return;
+      const g = state.groups[activeRoom.id];
+      if (!g) return;
+      const newName = document.getElementById("editGroupNameInput").value.trim() || g.name;
+      if (state.me && !tempGroupMembers.includes(state.me.number)) {
+        tempGroupMembers.unshift(state.me.number);
+      }
+      g.name = newName;
+      g.avatar = editGroupAvatarVal;
+      g.members = Array.from(new Set(tempGroupMembers));
+      saveState();
+
+      if (isOnlineNow()) {
+        try {
+          await fbRequest(`groups/${g.id}`, "PATCH", {
+            name: g.name,
+            avatar: g.avatar,
+            members: g.members
+          });
+        } catch {}
+      }
+
+      document.getElementById("manageGroupModal").classList.add("hidden");
+      refreshRoomHeaderStatus();
+      renderGroupsList();
+    };
+
+    document.getElementById("leaveCurrentGroupBtn").onclick = async () => {
+      if (!activeRoom || activeRoom.type !== "group" || !state.me) return;
+      const g = state.groups[activeRoom.id];
+      if (!g) return;
+      g.members = (g.members || []).filter((m) => m !== state.me.number);
+      saveState();
+
+      if (isOnlineNow()) {
+        try {
+          await fbRequest(`groups/${g.id}`, "PATCH", { members: g.members });
+        } catch {}
+      }
+
+      document.getElementById("manageGroupModal").classList.add("hidden");
+      activeRoom = null;
+      showScreen("homeScreen");
+      renderGroupsList();
+    };
+
+    document.getElementById("closeManageGroupBtn").onclick = () => {
+      document.getElementById("manageGroupModal").classList.add("hidden");
+    };
 
     function getCurrentMessagesArray() {
       if (!activeRoom) return [];
@@ -1283,6 +1794,27 @@
       document.getElementById("replyBar").classList.add("hidden");
     };
 
+    function renderEmojiPicker() {
+      const picker = document.getElementById("emojiPicker");
+      picker.innerHTML = "";
+      EMOJIS.forEach((em) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "emoji-btn";
+        b.textContent = em;
+        b.onclick = () => {
+          const inp = document.getElementById("msgInput");
+          inp.value += em;
+          inp.focus();
+        };
+        picker.appendChild(b);
+      });
+    }
+
+    document.getElementById("emojiToggleBtn").onclick = () => {
+      document.getElementById("emojiPicker").classList.toggle("hidden");
+    };
+
     window.addReaction = async (msgId, emoji) => {
       if (!activeRoom || !state.me) return;
       const msgs = getCurrentMessagesArray();
@@ -1342,11 +1874,12 @@
       const now = new Date();
       const timeStr = now.toTimeString().slice(0, 5);
       const online = isOnlineNow();
-      const msgId = "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      const tsNow = Date.now();
+      const msgId = "m_" + tsNow + "_" + Math.random().toString(36).slice(2, 6);
 
       const msgObj = {
         id: msgId,
-        ts: Date.now(),
+        ts: tsNow,
         sender: state.me.number,
         senderName: state.me.name,
         encoded: encodeText(text),
@@ -1359,11 +1892,18 @@
       };
 
       if (activeRoom.type === "direct") {
-        state.chats[activeRoom.id] = state.chats[activeRoom.id] || [];
-        state.chats[activeRoom.id].push(msgObj);
+        const peerNum = activeRoom.id;
+        state.chats[peerNum] = state.chats[peerNum] || [];
+        state.chats[peerNum].push(msgObj);
+        state.lastReadTs["u_" + peerNum] = tsNow;
+        state.users[peerNum] = {
+          ...(state.users[peerNum] || { number: peerNum, name: "#" + peerNum, avatar: "💬" }),
+          contacted: true,
+          lastContactTs: tsNow
+        };
         if (online) {
           try {
-            const roomId = getDirectRoomId(state.me.number, activeRoom.id);
+            const roomId = getDirectRoomId(state.me.number, peerNum);
             await fbRequest(`directChats/${roomId}/${msgId}`, "PUT", msgObj);
           } catch {
             msgObj.pending = true;
@@ -1384,6 +1924,7 @@
       input.value = "";
       replyToMsg = null;
       document.getElementById("replyBar").classList.add("hidden");
+      document.getElementById("emojiPicker").classList.add("hidden");
       saveState();
       renderMessages();
       renderChatsList();
@@ -1395,6 +1936,7 @@
       showScreen("homeScreen");
       renderChatsList();
       renderGroupsList();
+      renderMembersList();
       await syncFromFirebase();
     };
 
@@ -1423,6 +1965,15 @@
       showScreen("setupScreen");
     };
 
+    document.getElementById("colorPickerBtn").onclick = () => {
+      renderColorPalette();
+      document.getElementById("colorModal").classList.remove("hidden");
+    };
+
+    document.getElementById("closeColorModalBtn").onclick = () => {
+      document.getElementById("colorModal").classList.add("hidden");
+    };
+
     document.getElementById("themeBtn").onclick = () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
       applyTheme();
@@ -1437,6 +1988,12 @@
 
     window.addEventListener("online", renderNetStatus);
     window.addEventListener("offline", renderNetStatus);
+    window.addEventListener("beforeunload", () => {
+      if (state.me && navigator.sendBeacon && FIREBASE_DB_URL) {
+        const blob = new Blob([JSON.stringify({ online: false, lastSeen: Date.now() })], { type: "application/json" });
+        navigator.sendBeacon(`${FIREBASE_DB_URL}/users/${state.me.number}.json?x-http-method-override=PATCH`, blob);
+      }
+    });
 
     document.getElementById("lockBtn").onclick = () => {
       if (!state.me || !state.me.pin) {
@@ -1458,8 +2015,12 @@
     };
 
     applyTheme();
+    applyAccentColor(state.accentColor || "#00a884");
     renderAvatarGrid();
+    renderEmojiPicker();
+    requestNotificationPermissionOnLaunch();
     renderNetStatus();
+
     if (state.me) {
       renderHome();
       showScreen("homeScreen");
