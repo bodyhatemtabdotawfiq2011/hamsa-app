@@ -152,6 +152,30 @@
       color: var(--warning);
     }
 
+    .in-app-toast {
+      position: absolute;
+      top: 58px;
+      left: 12px;
+      right: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 10px 14px;
+      z-index: 45;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      animation: slideDown 0.22s ease;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-14px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
     .screen {
       flex: 1;
       overflow-y: auto;
@@ -384,6 +408,12 @@
       font-weight: 700;
     }
 
+    .presence-typing {
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
     .presence-offline {
       color: var(--muted);
       font-size: 11.5px;
@@ -404,6 +434,7 @@
       flex-direction: column;
       background: var(--bg);
       overflow: hidden;
+      position: relative;
     }
 
     .messages {
@@ -423,6 +454,10 @@
       font-size: 14px;
       line-height: 1.45;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      transition: transform 0.16s ease;
+      touch-action: pan-y;
+      user-select: none;
+      cursor: pointer;
     }
 
     .msg.out {
@@ -436,6 +471,24 @@
       background: var(--incoming);
       border: 1px solid var(--border);
       border-top-left-radius: 4px;
+    }
+
+    .swipe-hint-icon {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.12s ease;
+    }
+
+    .msg.out .swipe-hint-icon {
+      left: -26px;
+    }
+
+    .msg.in .swipe-hint-icon {
+      right: -26px;
     }
 
     .sender-tag {
@@ -497,8 +550,8 @@
 
     .msg-actions {
       display: flex;
-      gap: 8px;
-      margin-top: 6px;
+      gap: 10px;
+      margin-top: 5px;
       font-size: 11px;
       opacity: 0.85;
     }
@@ -511,6 +564,44 @@
       padding: 0;
       font-size: 11px;
       text-decoration: underline;
+    }
+
+    .reaction-popup {
+      position: fixed;
+      z-index: 50;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow);
+      max-width: 92vw;
+      overflow-x: auto;
+    }
+
+    .reaction-popup button {
+      background: transparent;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 50%;
+      transition: transform 0.12s ease;
+    }
+
+    .reaction-popup button:active {
+      transform: scale(1.25);
+    }
+
+    .typing-pill-bar {
+      padding: 4px 14px;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
     }
 
     .reply-composer-bar {
@@ -638,7 +729,8 @@
         </div>
       </div>
       <div style="display:flex; gap:5px;">
-        <button class="icon-btn" id="colorPickerBtn">🎨 اختار لونك</button>
+        <button class="icon-btn" id="notifPermBtn" title="تفعيل الإشعارات">🔔</button>
+        <button class="icon-btn" id="colorPickerBtn">🎨 لونك</button>
         <button class="icon-btn" id="lockBtn" title="قفل التطبيق">🔒</button>
         <button class="icon-btn" id="themeBtn" title="تبديل الوضع">🌓</button>
       </div>
@@ -648,6 +740,18 @@
       <span id="netText">🟢 متصل بالشبكة</span>
       <button class="icon-btn" style="padding:3px 8px; font-size:11px;" id="toggleNetSim">محاكاة أوف لاين</button>
     </div>
+
+    <!-- In-App Notification Toast -->
+    <div class="in-app-toast hidden" id="inAppToast">
+      <div style="min-width:0;">
+        <div style="font-weight:800; font-size:13px;" id="toastTitle">رسالة جديدة</div>
+        <div style="font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="toastBody"></div>
+      </div>
+      <span style="font-size:12px; color:var(--accent); font-weight:700;">فتح</span>
+    </div>
+
+    <!-- Floating Message Reaction Picker -->
+    <div class="reaction-popup hidden" id="msgReactionPopup"></div>
 
     <!-- Setup Screen -->
     <div class="screen" id="setupScreen">
@@ -706,7 +810,7 @@
         <button class="tab-btn" id="tabMembersBtn">📇 الأعضاء</button>
       </div>
 
-      <!-- Chats Tab (Only people you talked with + Unread filter) -->
+      <!-- Chats Tab -->
       <div id="chatsSection" style="display:flex; flex-direction:column; gap:10px;">
         <div class="card" style="padding:11px;">
           <label style="margin-bottom:6px;">ابحث عن شخص برقم من 4 إلى 11 خانة</label>
@@ -750,7 +854,7 @@
         <div id="groupsList" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
-      <!-- Members Tab (All app members) -->
+      <!-- Members Tab -->
       <div id="membersSection" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
         <div class="card" style="padding:10px 12px;">
           <div style="font-weight:700; font-size:14px;">أعضاء Hamsa</div>
@@ -779,6 +883,8 @@
 
       <div class="messages" id="messagesBox"></div>
 
+      <div class="typing-pill-bar hidden" id="roomTypingBar">يكتب الآن...</div>
+
       <div class="reply-composer-bar hidden" id="replyBar">
         <span>رد على: <b id="replyTargetText"></b></span>
         <button class="icon-btn" style="padding:2px 7px;" id="cancelReplyBtn">✕</button>
@@ -788,7 +894,7 @@
 
       <div class="composer">
         <button class="icon-btn" id="emojiToggleBtn" title="إيموجي">😊</button>
-        <input type="text" id="msgInput" placeholder="اكتب رسالتك..." />
+        <input type="text" id="msgInput" placeholder="اكتب رسالتك... (اسحب للرد أو اضغط للتفاعل)" />
         <button class="send-btn" id="sendMsgBtn">➤</button>
       </div>
     </div>
@@ -804,7 +910,7 @@
       </div>
     </div>
 
-    <!-- Manage Group Modal (Edit Name, Avatar, Add/Remove Members) -->
+    <!-- Manage Group Modal -->
     <div class="modal-sheet hidden" id="manageGroupModal">
       <div class="sheet-card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -850,6 +956,7 @@
     const FIREBASE_DB_URL = "https://hamsa-app-583bc-default-rtdb.firebaseio.com";
     const AVATARS = ["😎", "🦊", "🦁", "🐼", "🚀", "⚡", "🎯", "🌙", "🔥", "🎧", "🛡️", "💬"];
     const GROUP_AVATARS = ["👥", "🔥", "⚡", "⚽", "🎓", "👑", "🚀", "💬", "🎮", "🏆", "🌙", "✨"];
+    const REACTION_EMOJIS = ["❤️", "😂", "👍", "😮", "😢", "🙏", "🔥", "👏", "😍", "💯", "😡", "🫡"];
     const EMOJIS = [
       "😂", "❤️", "🔥", "👍", "👏", "😍", "😭", "🙏", "🤝", "🎉",
       "✨", "💯", "😅", "🤔", "😎", "🤩", "😢", "😡", "🫡", "🫶",
@@ -905,6 +1012,11 @@
     let editGroupAvatarVal = GROUP_AVATARS[0];
     let draftMembers = [];
     let chatFilterMode = "all"; // "all" | "unread"
+    let selectedMsgIdForReaction = null;
+    let typingStopTimer = null;
+    let remoteTypingMap = {}; // roomKey -> { userNum: { name, ts } }
+    let toastTimer = null;
+    let toastTargetRoom = null;
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -941,27 +1053,91 @@
       });
     }
 
-    async function requestNotificationPermissionOnLaunch() {
+    function playNotificationBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(580, ctx.currentTime + 0.16);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.19);
+      } catch {}
+    }
+
+    function showInAppToast(title, body, targetRoomObj) {
+      const toast = document.getElementById("inAppToast");
+      document.getElementById("toastTitle").textContent = title;
+      document.getElementById("toastBody").textContent = body;
+      toastTargetRoom = targetRoomObj || null;
+      toast.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 4200);
+    }
+
+    document.getElementById("inAppToast").onclick = () => {
+      document.getElementById("inAppToast").classList.add("hidden");
+      if (!toastTargetRoom) return;
+      if (toastTargetRoom.type === "direct") openDirectRoom(toastTargetRoom.id);
+      else if (toastTargetRoom.type === "group") openGroupRoom(toastTargetRoom.id);
+    };
+
+    async function requestNotificationPermissionOnLaunch(showFeedback = false) {
       try {
         const capLocal = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
         if (capLocal && typeof capLocal.requestPermissions === "function") {
-          await capLocal.requestPermissions();
-        } else if ("Notification" in window && Notification.permission === "default") {
-          await Notification.requestPermission();
+          const res = await capLocal.requestPermissions();
+          if (showFeedback) {
+            const granted = res && res.display === "granted";
+            showInAppToast(
+              granted ? "🔔 الإشعارات مفعّلة" : "⚠️ إذن الإشعارات مطلوب",
+              granted ? "هيوصلك تنبيه عند وصول أي رسالة جديدة." : "افتح إعدادات التطبيق على الهاتف وفعّل الإشعارات."
+            );
+          }
+          return;
+        }
+        if ("Notification" in window) {
+          let perm = Notification.permission;
+          if (perm === "default") perm = await Notification.requestPermission();
+          if (showFeedback) {
+            showInAppToast(
+              perm === "granted" ? "🔔 الإشعارات مفعّلة" : "⚠️ الإشعارات مقفولة",
+              perm === "granted" ? "تم تفعيل إشعارات الرسائل بنجاح." : "اسمح بالإشعارات من إعدادات التطبيق أو المتصفح."
+            );
+          }
         }
       } catch {}
     }
 
-    async function showLocalAlert(title, body) {
+    document.getElementById("notifPermBtn").onclick = () => {
+      requestNotificationPermissionOnLaunch(true);
+    };
+
+    async function showLocalAlert(title, body, targetRoomObj = null) {
+      playNotificationBeep();
+      showInAppToast(title, body, targetRoomObj);
       try {
         const capLocal = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
         if (capLocal && typeof capLocal.schedule === "function") {
+          const perm = await capLocal.checkPermissions();
+          if (perm.display !== "granted") {
+            await capLocal.requestPermissions();
+          }
           await capLocal.schedule({
             notifications: [{
               title,
               body,
-              id: Math.floor(Math.random() * 900000) + 1000,
-              schedule: { at: new Date(Date.now() + 250) }
+              id: Math.floor(Date.now() % 2147483647),
+              schedule: { at: new Date(Date.now() + 200) }
             }]
           });
         } else if ("Notification" in window && Notification.permission === "granted") {
@@ -989,6 +1165,50 @@
       if (!u || !u.online) return false;
       const lastSeen = Number(u.lastSeen || 0);
       return (Date.now() - lastSeen) < 12000;
+    }
+
+    function isPeerTypingInDirect(peerNum) {
+      if (!state.me) return false;
+      const roomId = getDirectRoomId(state.me.number, peerNum);
+      const tObj = remoteTypingMap[roomId] && remoteTypingMap[roomId][peerNum];
+      if (!tObj || !tObj.isTyping) return false;
+      return (Date.now() - Number(tObj.ts || 0)) < 4500;
+    }
+
+    function getTypingNamesInGroup(groupId) {
+      if (!state.me) return [];
+      const roomTyping = remoteTypingMap[groupId] || {};
+      const names = [];
+      for (const uNum of Object.keys(roomTyping)) {
+        if (uNum === state.me.number) continue;
+        const item = roomTyping[uNum];
+        if (item && item.isTyping && (Date.now() - Number(item.ts || 0)) < 4500) {
+          names.push(item.name || ("#" + uNum));
+        }
+      }
+      return names;
+    }
+
+    async function setMyTypingStatus(isTyping) {
+      if (!state.me || !activeRoom || !isOnlineNow()) return;
+      const roomKey = activeRoom.type === "direct"
+        ? getDirectRoomId(state.me.number, activeRoom.id)
+        : activeRoom.id;
+      try {
+        await fbRequest(`typing/${roomKey}/${state.me.number}`, "PUT", {
+          isTyping: Boolean(isTyping),
+          name: state.me.name,
+          ts: Date.now()
+        });
+      } catch {}
+    }
+
+    function handleComposerTyping() {
+      setMyTypingStatus(true);
+      if (typingStopTimer) clearTimeout(typingStopTimer);
+      typingStopTimer = setTimeout(() => {
+        setMyTypingStatus(false);
+      }, 2200);
     }
 
     function computeTickHtml(msg) {
@@ -1041,6 +1261,9 @@
           }
         }
 
+        const remoteTyping = await fbRequest("typing");
+        remoteTypingMap = (remoteTyping && typeof remoteTyping === "object") ? remoteTyping : {};
+
         const remoteDirects = await fbRequest("directChats");
         if (remoteDirects && typeof remoteDirects === "object") {
           const myNum = state.me.number;
@@ -1084,7 +1307,7 @@
               const isViewingNow = activeRoom && activeRoom.type === "direct" && activeRoom.id === peerNum;
               if (latestMsg.sender !== myNum && (latestMsg.ts || 0) > prevLastTs && !isViewingNow) {
                 const senderTitle = (state.users[peerNum] && state.users[peerNum].name) || ("#" + peerNum);
-                showLocalAlert("رسالة جديدة من " + senderTitle, decodeText(latestMsg.encoded));
+                showLocalAlert("رسالة جديدة من " + senderTitle, decodeText(latestMsg.encoded), { type: "direct", id: peerNum });
               }
             }
           }
@@ -1098,6 +1321,10 @@
             const g = remoteGroups[gid];
             const members = Array.isArray(g.members) ? g.members : [];
             if (!members.includes(myNum)) continue;
+
+            const prevGroup = state.groups[gid];
+            const prevGroupMsgs = (prevGroup && prevGroup.messages) || [];
+            const prevGroupLastTs = prevGroupMsgs.length > 0 ? Number(prevGroupMsgs[prevGroupMsgs.length - 1].ts || 0) : 0;
 
             const msgsObj = g.messages || {};
             const arr = Object.values(msgsObj).sort((a, b) => (a.ts || 0) - (b.ts || 0));
@@ -1122,6 +1349,18 @@
               members,
               messages: arr
             };
+
+            if (arr.length > 0) {
+              const latestGMsg = arr[arr.length - 1];
+              const isViewingGroupNow = activeRoom && activeRoom.type === "group" && activeRoom.id === gid;
+              if (latestGMsg.sender !== myNum && (latestGMsg.ts || 0) > prevGroupLastTs && !isViewingGroupNow) {
+                showLocalAlert(
+                  `رسالة في جروب ${g.name}`,
+                  `${latestGMsg.senderName || latestGMsg.sender}: ${decodeText(latestGMsg.encoded)}`,
+                  { type: "group", id: gid }
+                );
+              }
+            }
           }
         }
 
@@ -1232,6 +1471,7 @@
     }
 
     function showScreen(screenId) {
+      hideReactionPopup();
       ["setupScreen", "homeScreen", "chatScreen"].forEach((id) => {
         document.getElementById(id).classList.toggle("hidden", id !== screenId);
       });
@@ -1276,6 +1516,7 @@
       };
 
       saveState();
+      await requestNotificationPermissionOnLaunch(false);
       await updatePresence(true);
       await syncFromFirebase();
       renderHome();
@@ -1299,10 +1540,11 @@
         document.getElementById(t + "Section").classList.toggle("hidden", t !== tabName);
       });
       if (tabName === "groups") {
-        renderGroupAvatarChoices("groupAvatarGrid", selectedGroupAvatar, (av) => {
+        const pickHandler = (av) => {
           selectedGroupAvatar = av;
-          renderGroupAvatarChoices("groupAvatarGrid", selectedGroupAvatar, arguments.callee);
-        });
+          renderGroupAvatarChoices("groupAvatarGrid", selectedGroupAvatar, pickHandler);
+        };
+        renderGroupAvatarChoices("groupAvatarGrid", selectedGroupAvatar, pickHandler);
         renderDraftMembers();
       }
       if (tabName === "members") renderMembersList();
@@ -1367,11 +1609,18 @@
         const u = state.users[num] || { number: num, name: "#" + num, avatar: "💬" };
         const msgs = state.chats[num] || [];
         const last = msgs[msgs.length - 1];
-        const preview = last
-          ? (last.pending ? "⏳ " : "") + decodeText(last.encoded)
-          : (u.bio || "اضغط لبدء المحادثة");
+        const typingNow = isPeerTypingInDirect(num);
+        const preview = typingNow
+          ? "✍️ يكتب الآن..."
+          : (last
+              ? (last.pending ? "⏳ " : "") + decodeText(last.encoded)
+              : (u.bio || "اضغط لبدء المحادثة"));
         const online = isUserOnline(num);
         const timeText = last && last.time ? last.time : "";
+
+        const statusBadgeHtml = typingNow
+          ? `<span class="presence-typing">✍️ يكتب الآن...</span>`
+          : `<span class="${online ? "presence-online" : "presence-offline"}">${online ? "● Online" : "● Offline"}</span>`;
 
         const item = document.createElement("div");
         item.className = "chat-item";
@@ -1383,10 +1632,10 @@
               <span class="chat-num">${timeText}</span>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:2px;">
-              <span class="${online ? "presence-online" : "presence-offline"}">${online ? "● Online" : "● Offline"}</span>
+              ${statusBadgeHtml}
               ${unread > 0 ? `<span class="unread-badge">${unread}</span>` : `<span class="chat-num">#${u.number}</span>`}
             </div>
-            <div class="chat-preview">${preview}</div>
+            <div class="chat-preview" style="${typingNow ? "color:var(--accent);font-weight:700;" : ""}">${preview}</div>
           </div>
         `;
         item.onclick = () => openDirectRoom(num);
@@ -1515,9 +1764,12 @@
         const g = state.groups[gid];
         const msgs = g.messages || [];
         const last = msgs[msgs.length - 1];
-        const preview = last
-          ? `${last.senderName || last.sender}: ${last.pending ? "⏳ " : ""}${decodeText(last.encoded)}`
-          : `${(g.members || []).length} أعضاء`;
+        const typers = getTypingNamesInGroup(gid);
+        const preview = typers.length > 0
+          ? `✍️ ${typers.join("، ")} يكتب الآن...`
+          : (last
+              ? `${last.senderName || last.sender}: ${last.pending ? "⏳ " : ""}${decodeText(last.encoded)}`
+              : `${(g.members || []).length} أعضاء`);
 
         const item = document.createElement("div");
         item.className = "chat-item";
@@ -1528,7 +1780,7 @@
               <span class="chat-name">${g.name}</span>
               <span class="chat-num">${(g.members || []).length} أعضاء</span>
             </div>
-            <div class="chat-preview">${preview}</div>
+            <div class="chat-preview" style="${typers.length > 0 ? "color:var(--accent);font-weight:700;" : ""}">${preview}</div>
           </div>
         `;
         item.onclick = () => openGroupRoom(gid);
@@ -1577,27 +1829,51 @@
 
     function refreshRoomHeaderStatus() {
       if (!activeRoom) return;
+      const typingBar = document.getElementById("roomTypingBar");
+
       if (activeRoom.type === "direct") {
         const peerNumber = activeRoom.id;
         const peer = state.users[peerNumber] || { number: peerNumber, name: "#" + peerNumber, avatar: "💬" };
         const online = isUserOnline(peerNumber);
+        const typingNow = isPeerTypingInDirect(peerNumber);
+
         document.getElementById("peerAvatar").textContent = peer.avatar || "💬";
         document.getElementById("peerName").textContent = peer.name || ("#" + peerNumber);
-        document.getElementById("peerNumber").innerHTML = `رقم: ${peerNumber} • <span class="${online ? "presence-online" : "presence-offline"}">${online ? "Online" : "Offline"}</span>`;
+        document.getElementById("peerNumber").innerHTML = typingNow
+          ? `<span class="presence-typing">✍️ يكتب الآن...</span>`
+          : `رقم: ${peerNumber} • <span class="${online ? "presence-online" : "presence-offline"}">${online ? "Online" : "Offline"}</span>`;
         document.getElementById("manageGroupRoomBtn").classList.add("hidden");
+
+        if (typingNow) {
+          typingBar.textContent = `✍️ ${peer.name || ("#" + peerNumber)} يكتب الآن...`;
+          typingBar.classList.remove("hidden");
+        } else {
+          typingBar.classList.add("hidden");
+        }
       } else {
         const g = state.groups[activeRoom.id];
         if (!g) return;
+        const typers = getTypingNamesInGroup(activeRoom.id);
         document.getElementById("peerAvatar").textContent = g.avatar || "👥";
         document.getElementById("peerName").textContent = g.name;
-        document.getElementById("peerNumber").textContent = `جروب • ${(g.members || []).length} أعضاء`;
+        document.getElementById("peerNumber").innerHTML = typers.length > 0
+          ? `<span class="presence-typing">✍️ ${typers.join("، ")} يكتب الآن...</span>`
+          : `جروب • ${(g.members || []).length} أعضاء`;
         document.getElementById("manageGroupRoomBtn").classList.remove("hidden");
+
+        if (typers.length > 0) {
+          typingBar.textContent = `✍️ ${typers.join("، ")} يكتب الآن...`;
+          typingBar.classList.remove("hidden");
+        } else {
+          typingBar.classList.add("hidden");
+        }
       }
     }
 
     async function openDirectRoom(peerNumber) {
       activeRoom = { type: "direct", id: peerNumber };
       replyToMsg = null;
+      hideReactionPopup();
       document.getElementById("replyBar").classList.add("hidden");
       document.getElementById("emojiPicker").classList.add("hidden");
 
@@ -1617,6 +1893,7 @@
     async function openGroupRoom(groupId) {
       activeRoom = { type: "group", id: groupId };
       replyToMsg = null;
+      hideReactionPopup();
       document.getElementById("replyBar").classList.add("hidden");
       document.getElementById("emojiPicker").classList.add("hidden");
 
@@ -1726,8 +2003,95 @@
       return (state.groups[activeRoom.id] && state.groups[activeRoom.id].messages) || [];
     }
 
+    function hideReactionPopup() {
+      selectedMsgIdForReaction = null;
+      document.getElementById("msgReactionPopup").classList.add("hidden");
+    }
+
+    function openReactionPopup(msgId, msgElement) {
+      selectedMsgIdForReaction = msgId;
+      const popup = document.getElementById("msgReactionPopup");
+      popup.innerHTML = REACTION_EMOJIS.map(
+        (em) => `<button type="button" onclick="pickMessageReaction('${msgId}', '${em}')">${em}</button>`
+      ).join("");
+      popup.classList.remove("hidden");
+
+      const rect = msgElement.getBoundingClientRect();
+      const popupRect = popup.getBoundingClientRect();
+      const topPos = rect.top > 70 ? rect.top - popupRect.height - 8 : rect.bottom + 8;
+      const leftPos = Math.min(
+        window.innerWidth - popupRect.width - 10,
+        Math.max(10, rect.left + (rect.width / 2) - (popupRect.width / 2))
+      );
+      popup.style.top = Math.max(10, topPos) + "px";
+      popup.style.left = leftPos + "px";
+    }
+
+    window.pickMessageReaction = async (msgId, emoji) => {
+      hideReactionPopup();
+      await toggleReaction(msgId, emoji);
+    };
+
+    function attachSwipeAndTapHandlers(div, msgObj) {
+      let startX = 0;
+      let startY = 0;
+      let deltaX = 0;
+      let swiping = false;
+      const hintIcon = div.querySelector(".swipe-hint-icon");
+
+      div.addEventListener("touchstart", (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        deltaX = 0;
+        swiping = false;
+        div.style.transition = "none";
+      }, { passive: true });
+
+      div.addEventListener("touchmove", (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
+        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) {
+          swiping = true;
+          deltaX = Math.max(-72, Math.min(72, dx));
+          div.style.transform = `translateX(${deltaX}px)`;
+          if (hintIcon) hintIcon.style.opacity = Math.abs(deltaX) > 36 ? "1" : "0.35";
+        }
+      }, { passive: true });
+
+      div.addEventListener("touchend", () => {
+        div.style.transition = "transform 0.16s ease";
+        div.style.transform = "translateX(0px)";
+        if (hintIcon) hintIcon.style.opacity = "0";
+        if (swiping && Math.abs(deltaX) >= 48) {
+          hideReactionPopup();
+          setReply(msgObj.id);
+        }
+        swiping = false;
+        deltaX = 0;
+      });
+
+      div.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        e.stopPropagation();
+        if (selectedMsgIdForReaction === msgObj.id) {
+          hideReactionPopup();
+        } else {
+          openReactionPopup(msgObj.id, div);
+        }
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#msgReactionPopup") && !e.target.closest(".msg")) {
+        hideReactionPopup();
+      }
+    });
+
     function renderMessages() {
       const box = document.getElementById("messagesBox");
+      const wasNearBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 80;
       box.innerHTML = "";
       const msgs = getCurrentMessagesArray();
 
@@ -1758,15 +2122,13 @@
           : "";
 
         div.innerHTML = `
+          <span class="swipe-hint-icon">↩️</span>
           ${senderHtml}
           ${replyHtml}
           <div>${plain}</div>
           ${reactHtml}
           <div class="msg-actions">
-            <button onclick="setReply('${m.id}')">رد</button>
-            <button onclick="addReaction('${m.id}', '❤️')">❤️</button>
-            <button onclick="addReaction('${m.id}', '😂')">😂</button>
-            <button onclick="addReaction('${m.id}', '👍')">👍</button>
+            <button onclick="setReply('${m.id}')">↩️ رد</button>
             <button onclick="deleteMsg('${m.id}')" style="color:var(--danger);">حذف</button>
           </div>
           <div class="msg-footer">
@@ -1774,19 +2136,26 @@
             <span>${statusHtml}</span>
           </div>
         `;
+        attachSwipeAndTapHandlers(div, m);
         box.appendChild(div);
       });
 
-      box.scrollTop = box.scrollHeight;
+      if (wasNearBottom || msgs.length <= 15) {
+        box.scrollTop = box.scrollHeight;
+      }
     }
 
     window.setReply = (msgId) => {
       const msgs = getCurrentMessagesArray();
       const found = msgs.find((x) => x.id === msgId);
       if (!found) return;
-      replyToMsg = decodeText(found.encoded);
+      const senderLabel = (found.senderName && state.me && found.sender !== state.me.number)
+        ? `${found.senderName}: `
+        : "";
+      replyToMsg = senderLabel + decodeText(found.encoded);
       document.getElementById("replyTargetText").textContent = replyToMsg;
       document.getElementById("replyBar").classList.remove("hidden");
+      document.getElementById("msgInput").focus();
     };
 
     document.getElementById("cancelReplyBtn").onclick = () => {
@@ -1806,6 +2175,7 @@
           const inp = document.getElementById("msgInput");
           inp.value += em;
           inp.focus();
+          handleComposerTyping();
         };
         picker.appendChild(b);
       });
@@ -1815,13 +2185,20 @@
       document.getElementById("emojiPicker").classList.toggle("hidden");
     };
 
-    window.addReaction = async (msgId, emoji) => {
+    async function toggleReaction(msgId, emoji) {
       if (!activeRoom || !state.me) return;
       const msgs = getCurrentMessagesArray();
       const found = msgs.find((x) => x.id === msgId);
       if (!found) return;
       found.reactions = found.reactions || {};
-      found.reactions[state.me.number] = emoji;
+
+      const isRemoving = found.reactions[state.me.number] === emoji;
+      if (isRemoving) {
+        delete found.reactions[state.me.number];
+      } else {
+        found.reactions[state.me.number] = emoji;
+      }
+
       saveState();
       renderMessages();
 
@@ -1829,16 +2206,25 @@
         try {
           if (activeRoom.type === "direct") {
             const roomId = getDirectRoomId(state.me.number, activeRoom.id);
-            await fbRequest(`directChats/${roomId}/${msgId}/reactions/${state.me.number}`, "PUT", emoji);
+            await fbRequest(
+              `directChats/${roomId}/${msgId}/reactions/${state.me.number}`,
+              isRemoving ? "DELETE" : "PUT",
+              isRemoving ? null : emoji
+            );
           } else {
-            await fbRequest(`groups/${activeRoom.id}/messages/${msgId}/reactions/${state.me.number}`, "PUT", emoji);
+            await fbRequest(
+              `groups/${activeRoom.id}/messages/${msgId}/reactions/${state.me.number}`,
+              isRemoving ? "DELETE" : "PUT",
+              isRemoving ? null : emoji
+            );
           }
         } catch {}
       }
-    };
+    }
 
     window.deleteMsg = async (msgId) => {
       if (!activeRoom || !state.me) return;
+      hideReactionPopup();
       if (activeRoom.type === "direct") {
         state.chats[activeRoom.id] = (state.chats[activeRoom.id] || []).filter((x) => x.id !== msgId);
         if (isOnlineNow()) {
@@ -1862,6 +2248,7 @@
     };
 
     document.getElementById("sendMsgBtn").onclick = sendMessage;
+    document.getElementById("msgInput").addEventListener("input", handleComposerTyping);
     document.getElementById("msgInput").addEventListener("keydown", (e) => {
       if (e.key === "Enter") sendMessage();
     });
@@ -1870,6 +2257,9 @@
       const input = document.getElementById("msgInput");
       const text = input.value.trim();
       if (!text || !activeRoom || !state.me) return;
+
+      if (typingStopTimer) clearTimeout(typingStopTimer);
+      setMyTypingStatus(false);
 
       const now = new Date();
       const timeStr = now.toTimeString().slice(0, 5);
@@ -1923,6 +2313,7 @@
 
       input.value = "";
       replyToMsg = null;
+      hideReactionPopup();
       document.getElementById("replyBar").classList.add("hidden");
       document.getElementById("emojiPicker").classList.add("hidden");
       saveState();
@@ -1932,7 +2323,10 @@
     }
 
     document.getElementById("backToHomeBtn").onclick = async () => {
+      if (typingStopTimer) clearTimeout(typingStopTimer);
+      await setMyTypingStatus(false);
       activeRoom = null;
+      hideReactionPopup();
       showScreen("homeScreen");
       renderChatsList();
       renderGroupsList();
@@ -1942,6 +2336,7 @@
 
     document.getElementById("clearChatBtn").onclick = () => {
       if (!activeRoom) return;
+      hideReactionPopup();
       if (activeRoom.type === "direct") {
         state.chats[activeRoom.id] = [];
       } else if (state.groups[activeRoom.id]) {
@@ -2018,7 +2413,7 @@
     applyAccentColor(state.accentColor || "#00a884");
     renderAvatarGrid();
     renderEmojiPicker();
-    requestNotificationPermissionOnLaunch();
+    requestNotificationPermissionOnLaunch(false);
     renderNetStatus();
 
     if (state.me) {
@@ -2033,7 +2428,7 @@
       if (state.me && isOnlineNow()) {
         syncFromFirebase();
       }
-    }, 2500);
+    }, 2000);
   </script>
 </body>
 </html>
