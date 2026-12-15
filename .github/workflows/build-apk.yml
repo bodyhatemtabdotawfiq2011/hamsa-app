@@ -37,12 +37,35 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Compile APK
+      - name: Configure Android Permissions & Signing
+        run: |
+          node -e '
+            const fs = require("fs");
+            const manifestPath = "android/app/src/main/AndroidManifest.xml";
+            if (fs.existsSync(manifestPath)) {
+              let m = fs.readFileSync(manifestPath, "utf8");
+              const perms = [
+                `<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />`,
+                `<uses-permission android:name="android.permission.VIBRATE" />`,
+                `<uses-permission android:name="android.permission.WAKE_LOCK" />`
+              ];
+              for (const p of perms) {
+                if (!m.includes(p)) {
+                  m = m.replace("<application", p + "\n    <application");
+                }
+              }
+              fs.writeFileSync(manifestPath, m);
+            }
+          '
+          keytool -genkeypair -v -keystore hamsa-release.keystore -alias hamsa -keyalg RSA -keysize 2048 -validity 10000 -storepass hamsa1234 -keypass hamsa1234 -dname "CN=Hamsa, OU=App, O=Hamsa, L=Cairo, S=Cairo, C=EG"
+
+      - name: Compile & Sign APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../Hamsa.apk
+          ./gradlew assembleRelease --no-daemon
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -n 1)/zipalign -v -p 4 app/build/outputs/apk/release/app-release-unsigned.apk app-aligned.apk
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -n 1)/apksigner sign --ks ../hamsa-release.keystore --ks-pass pass:hamsa1234 --key-pass pass:hamsa1234 --out ../Hamsa.apk app-aligned.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
